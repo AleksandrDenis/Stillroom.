@@ -1,0 +1,2177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161f1b">
+<meta name="description" content="A quiet, private space for reflection, intention and personal growth.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>try{if(localStorage.getItem('still-room.lock.v1')||localStorage.getItem('still-room.vault.v1'))document.documentElement.classList.add('locked')}catch{}</script>
+<title>Still Room · A quiet space to grow</title>
+<style>
+:root{--bg:#18171b;--side:#19181d;--list:#201e25;--paper:#25222a;--panel:#1e1c23;--line:#39343f;--text:#f1ece9;--muted:#b3abb9;--accent:#d9c5ff;--ink:#221a31;--green:#b9d1ac;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:0;text-align:left}button:disabled{opacity:.5;cursor:default}button:hover:not(:disabled){filter:brightness(1.14)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}input,textarea,select{background:transparent;border:0;min-width:0}textarea{resize:vertical}button,input,textarea{border-radius:8px}h1,h2,h3,p{margin:0}h1,h2,h3{overflow-wrap:anywhere}h1,h2{font-family:var(--serif);font-weight:400}h1{font-size:clamp(35px,5vw,58px);line-height:1.04;letter-spacing:-.045em}h2{font-size:28px;line-height:1.15}h3{font-size:14px}small,.muted{color:var(--muted)}[hidden]{display:none!important}.layout{display:grid;grid-template-columns:208px 290px minmax(0,1fr);height:100dvh}.sidebar,.library,.workspace{min-height:0;min-width:0}.sidebar{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:27px 17px 18px;overflow:auto}.brand{display:flex;align-items:center;gap:11px;padding:0 6px 29px}.brand strong{font:25px/1 var(--serif);letter-spacing:-.035em}.brand small{display:block;font-size:10px;margin-top:5px;letter-spacing:.13em;text-transform:uppercase}.mark{width:37px;height:37px;border:1px solid #6c5a85;border-radius:12px;background:#30253c;display:grid;place-items:center;color:var(--accent);font-size:21px;flex-shrink:0}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}.side-label{margin:25px 9px 8px}.nav,.filter{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav span:first-child{width:18px;text-align:center;color:#c0a7e8;font-size:17px}.nav.active,.filter.active{background:#332b40;color:var(--accent)}.nav:hover,.filter:hover,.soft:hover,.tag:hover{background:#3a3344}.side-bottom{margin-top:auto;padding-top:20px}.offline{display:flex;align-items:center;gap:7px;margin:12px 10px 0;color:var(--green);font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;flex:none}.library{background:var(--list);border-right:1px solid var(--line);display:flex;flex-direction:column}.library-head{padding:27px 18px 17px}.library-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:19px}.primary,.soft,.danger{padding:8px 12px;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px}.primary{background:var(--accent);border-color:transparent;color:var(--ink);font-weight:700}.compact{white-space:nowrap}.soft{background:#302b37}.danger{color:#ffd2d4;background:#402d37}.field{width:100%;border:1px solid var(--line);background:#201d25;padding:10px 12px}.field::placeholder,textarea::placeholder{color:#a49aaa}.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:0 10px;border-radius:9px;color:var(--muted);background:#1b1920}.search input{padding:9px 1px;width:100%}.search input:focus-visible{outline-offset:0}.list-label{padding:0 19px 9px}.note-list{overflow:auto;padding:0 10px 14px}.note-card{display:block;width:100%;border:1px solid transparent;padding:12px 11px;margin-bottom:6px;background:#26232b}.note-card.selected{background:#352c40;border-color:#67547b}.note-card strong{display:block;font:17px/1.22 var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:5px 0}.note-card .snippet{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--muted);font-size:12px}.card-meta{display:flex;justify-content:space-between;gap:8px;color:#c3b2d5;font-size:10px}.workspace{background:var(--paper);overflow:auto}.bar{height:66px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 27px;background:#211e26;border-bottom:1px solid var(--line)}.bar-actions,.row,.tags,.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar-actions{justify-content:flex-end}.status{white-space:nowrap;font-size:11px;color:var(--green)}.status.error{color:#ffc3b5}.crumb{color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.desk{display:grid;grid-template-columns:minmax(0,1fr) 254px;min-height:calc(100dvh - 66px)}.editor{padding:clamp(24px,4vw,62px);min-width:0}.editor-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}.title{font:clamp(34px,4.2vw,58px)/1.07 var(--serif);letter-spacing:-.047em;display:block;width:100%;padding:0;field-sizing:content;resize:none;min-height:1.15em;overflow:auto}.tags{padding:16px 0 23px}.tag{border:1px solid #51445d;background:#31283b;color:#dbc7ee;border-radius:999px;padding:3px 9px;font-size:11px;max-width:100%;overflow-wrap:anywhere}.tag-input{width:min(170px,100%);font-size:12px;padding:5px 8px}.toolbar{border-block:1px solid var(--line);padding:7px 0;margin-bottom:17px}.toolbar button{color:var(--muted);padding:5px 7px;font-size:12px}.toolbar button:hover{background:#3a3344}.body{width:100%;min-height:185px;field-sizing:content;display:block;padding:3px 0;font:17px/1.75 system-ui,sans-serif;caret-color:var(--accent);color:#e1dbe3}.body::selection,.title::selection{background:#66547c}.check-zone{margin-top:22px;border-top:1px solid var(--line);padding-top:15px}.check-row{display:flex;align-items:center;gap:9px;border-bottom:1px solid #39343f;padding:4px 0}.check-row input[type=checkbox]{accent-color:#cdb6f1;width:17px;height:17px;flex:none}.check-row input[type=text]{flex:1;padding:7px 4px}.check-row.done input[type=text]{color:var(--muted);text-decoration:line-through}.icon{padding:5px 8px;color:var(--muted);font-size:16px}.context{padding:27px 17px;background:var(--panel);border-left:1px solid var(--line);min-width:0}.context h2{margin:8px 0 4px;font-size:24px}.context>p{font-size:12px;margin-bottom:16px}.related{display:block;width:100%;border-radius:11px;background:#32283e;border:1px solid #50415e;padding:12px;margin-bottom:8px;overflow-wrap:anywhere}.related strong{display:block;font:17px/1.2 var(--serif);margin:4px 0}.related small{display:block;font-size:11px}.related .eyebrow{color:var(--accent);font-size:9px}.context-foot{margin-top:17px}.view{max-width:850px;margin:auto;padding:clamp(24px,5vw,67px)}.view>p{margin:14px 0 22px;max-width:58ch}.block{padding:17px;border-radius:12px;border:1px solid var(--line);background:#2b2631;margin:10px 0;overflow-wrap:anywhere}.block h3{margin-bottom:5px}.block p{margin:6px 0}.block .row{margin-top:10px}.recall-form{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.recall-form input{flex:1;min-width:min(225px,100%)}.empty{color:var(--muted);padding:12px;overflow-wrap:anywhere}.quote{white-space:pre-wrap;border-left:2px solid #8873a4;padding-left:12px}.mobile-menu,.mobile-back{display:none}.scrim{display:none}dialog{border:1px solid var(--line);border-radius:15px;background:#28232e;color:var(--text);width:min(520px,calc(100% - 24px));padding:24px}dialog::backdrop{background:#100d16b8}dialog h2{margin-bottom:10px}dialog p{margin:10px 0}dialog .row{margin-top:12px}.dialog-close{float:right}.storage-warning{background:#5b343b;color:#fff4ed;padding:8px 18px}.utility{margin-top:17px;color:var(--muted);font-size:12px}
+@media(max-width:1250px){.layout{grid-template-columns:180px 250px minmax(0,1fr)}.desk{grid-template-columns:minmax(0,1fr) 215px}.editor{padding:34px}.context{padding-inline:13px}}
+@media(max-width:1050px){.desk{display:flex;flex-direction:column}.context{border-left:0;border-top:1px solid var(--line);padding:22px 34px}.context-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}.related{margin:0}}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{position:fixed;inset:0 auto 0 0;width:min(270px,85vw);z-index:5;transform:translateX(-104%);visibility:hidden}.menu-open .sidebar{transform:translateX(0);visibility:visible}.menu-open .scrim{display:block;position:fixed;inset:0;background:#110d17a8;z-index:4;border-radius:0}.mobile-menu,.mobile-back{display:inline-flex}.library{border:0}.workspace{display:none}.show-workspace .workspace{display:block}.show-workspace .library{display:none}.bar{padding:0 13px;height:58px}.editor{padding:24px 18px}.context{padding:22px 18px}.note-card{padding:13px}.library-head{padding-top:20px}.bar .status{font-size:10px}}
+.primary{background:var(--accent-fill,var(--accent))}.preset{border-left:6px solid var(--swatch)}.preset[aria-pressed=true]{border-top-color:var(--accent);border-right-color:var(--accent);border-bottom-color:var(--accent)}.color-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:16px}.color-form label{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);border-radius:8px;padding:5px 8px}.color-form input{width:42px;height:34px;padding:2px;cursor:pointer}.theme-message{min-height:1.5em}
+.bar,.search,.field{background:var(--chrome,#211e26)}.note-card,.block,.soft,dialog{background:var(--raised,#302b37)}.nav.active,.filter.active,.note-card.selected,.related,.tag,.mark{background:var(--tint,#332b40);border-color:var(--tint-line,#67547b)}.nav:hover,.filter:hover,.soft:hover,.tag:hover,.toolbar button:hover{background:var(--tint,#3a3344)}.card-meta,.nav span:first-child,.tag{color:var(--accent)}.check-row{border-color:var(--line)}.check-row input[type=checkbox]{accent-color:var(--accent-fill,var(--accent))}.body::selection,.title::selection{background:var(--tint-line,#66547c)}.quote{border-color:var(--tint-line,#8873a4)}.note-actions{margin:0 0 16px}.note-actions button{min-height:34px}.note-feedback{margin-left:3px;color:var(--green);font-size:12px}
+</style>
+<style>
+.photo-zone{margin-top:22px;border-top:1px solid var(--line);padding-top:15px}
+.photo-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
+.thumb{padding:0;border:1px solid var(--line);overflow:hidden;aspect-ratio:1;background:var(--raised,#302b37);border-radius:10px}
+.thumb img,.pcard img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.pcard{padding:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--raised,#2b2631);display:block;width:100%}
+.pcard img{aspect-ratio:1;height:auto}
+.pcard div{padding:8px 10px}
+.pcard strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pview img{max-width:100%;max-height:45vh;display:block;margin:0 auto 12px;border-radius:10px}
+.pview .field{margin:6px 0}
+html.locked .layout{visibility:hidden}
+#lockScreen,#vaultScreen{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;padding:24px}
+#lockScreen form,#vaultScreen form{width:min(340px,100%);text-align:center;display:grid;gap:12px}
+#lockScreen input{text-align:center;font-size:22px;letter-spacing:.3em}
+#vaultScreen input{text-align:center;font-size:18px}
+
+:root{--tab:calc(64px + env(safe-area-inset-bottom,0px))}
+body:not(.journal) .layout{display:none}
+body.journal #shell{display:none}
+html.locked #shell,html.locked #tabbar{visibility:hidden}
+.layout{height:calc(100dvh - var(--tab))}
+.desk{min-height:calc(100dvh - 66px - var(--tab))}
+#shell{height:calc(100dvh - var(--tab));overflow:auto;background:var(--paper)}
+.page{max-width:720px;margin:0 auto;padding:30px 22px 44px}
+.page h1{margin:8px 0 14px}
+.page .eyebrow{display:block}
+.page>.muted{margin:0 0 16px}
+.hero{display:block;width:100%;height:auto;margin:6px 0 4px}
+.hero .sun{fill:var(--accent-fill,#c8b28f);opacity:.85}
+.hero .h1{fill:color-mix(in srgb,var(--paper) 60%,#9fb8a8)}
+.hero .h2{fill:color-mix(in srgb,var(--paper) 82%,#9fb8a8)}
+.hero .h3{fill:color-mix(in srgb,var(--paper) 90%,#9fb8a8)}
+.card{background:var(--raised,#2b2631);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.card h2{font-size:clamp(21px,3.6vw,27px);margin:6px 0 4px}
+.thought{display:block;width:100%;text-align:left}
+.thought h2{margin:8px 0}
+.read{font:19px/1.7 var(--serif)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px;min-height:96px;border-radius:14px;background:var(--raised,#2b2631);border:1px solid var(--line);font-weight:600}
+.ico{display:inline-flex;color:var(--accent)}
+.home-foot{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.home-foot p{margin-bottom:12px}
+.stack>*+*{margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{text-align:center;margin:0}
+.stat strong{display:block;font:30px/1.1 var(--serif);color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--tint);color:var(--accent);border-color:var(--tint-line)}
+.goal-row{display:flex;align-items:center;gap:10px}
+.goal-row input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--accent-fill,var(--accent))}
+.goal-row .field{flex:1}
+#shell textarea.field{resize:vertical}
+#shell .row{margin:12px 0}
+#tabbar{position:fixed;left:0;right:0;bottom:0;height:var(--tab);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);border-top:1px solid var(--line);z-index:2}
+#tabbar .inner{max-width:720px;height:64px;margin:0 auto;display:flex;justify-content:space-between;padding:0 18px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:64px;font-size:12px;color:var(--muted)}
+.tab.active{color:var(--accent)}
+@media(max-width:760px){.page{padding:22px 16px 40px}}
+</style>
+</head>
+<body>
+<main id="shell" aria-label="Still Room"></main>
+<div id="layout" class="layout">
+  <button id="scrim" class="scrim" aria-label="Close navigation"></button>
+  <aside class="sidebar" id="sidebar" aria-label="Notebook navigation">
+    <div class="brand"><div class="mark" aria-hidden="true">◈</div><div><strong>Still Room</strong><small>A quiet space to grow</small></div></div>
+    <nav id="navigation" aria-label="Views">
+      <button class="nav" data-go="home"><span aria-hidden="true">⌂</span> Still Room home</button>
+      <button class="nav" data-view="notes"><span aria-hidden="true">▤</span> All notes</button>
+      <div class="eyebrow side-label">Discover</div>
+      <button class="nav" data-view="connections"><span aria-hidden="true">⌁</span> Connections</button>
+      <button class="nav" data-view="topics"><span aria-hidden="true">◎</span> Recurring topics</button>
+      <button class="nav" data-view="reflection"><span aria-hidden="true">◷</span> Weekly reflection</button>
+      <button class="nav" data-view="recall"><span aria-hidden="true">✦</span> Recall</button>
+    </nav>
+    <div class="eyebrow side-label">Tags</div><div id="filters"></div>
+    <div class="side-bottom"><button class="nav" data-action="appearance"><span aria-hidden="true">◐</span> Appearance</button><button class="nav" data-action="data"><span aria-hidden="true">⤓</span> Import &amp; backup</button><div class="offline"><span class="dot"></span> Offline ready</div></div>
+  </aside>
+  <section class="library" aria-label="Note library">
+    <div class="library-head">
+      <div class="library-top"><button class="soft mobile-menu" data-action="menu" aria-label="Open navigation">☰</button><h2>Notebook</h2><button class="primary compact" data-action="new">＋ New</button></div>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search notes" placeholder="Search notes…"></label>
+    </div>
+    <div id="libraryWarning" class="storage-warning" hidden></div>
+    <div class="eyebrow list-label" id="noteCount"></div><div class="note-list" id="notes"></div>
+  </section>
+  <section class="workspace" id="workspace">
+    <div class="bar"><div class="row"><button class="soft mobile-back" data-action="library">‹ Notes</button><span class="crumb" id="crumb"></span></div><div class="bar-actions"><span role="status" id="status" class="status"></span><button class="soft" data-action="data" aria-label="Import and backup" title="Import and backup">⤓</button></div></div>
+    <div id="warning" class="storage-warning" hidden></div>
+    <div class="desk" id="desk" hidden>
+      <article class="editor" aria-label="Note editor">
+        <div class="editor-top"><span class="eyebrow" id="noteDate"></span><button class="icon" data-action="note-options" aria-label="Note options" title="Note options">⋯</button></div>
+        <div class="row note-actions" aria-label="Manage current note">
+          <button class="soft" data-action="edit-note">Edit</button>
+          <button class="primary" data-action="save-note">Save note</button>
+          <button class="danger" data-action="delete-prompt">Delete</button>
+          <span id="noteFeedback" class="note-feedback" role="status"></span>
+        </div>
+        <textarea id="title" class="title" rows="1" aria-label="Note title" placeholder="Untitled note"></textarea>
+        <div class="tags"><div class="row" id="editorTags"></div><input id="tagEntry" class="tag-input" placeholder="+ Add tag" aria-label="Add tag, then press Enter"><button id="addTag" class="icon" data-action="add-tag" aria-label="Save tag" hidden>↵</button></div>
+        <div class="toolbar" aria-label="Editor tools"><button data-action="bullet">• Bullets</button><button data-action="number">1. Numbered</button><button data-action="check">☐ Checklist</button><button id="dictate" data-action="dictate" aria-describedby="dictationStatus">🎙 Dictate</button><button id="speechSetup" data-action="speech-setup" hidden>Download English speech pack</button></div>
+        <p id="dictationStatus" class="utility" role="status" style="margin:0 0 12px" hidden></p>
+        <div id="dictationHelp" class="block" hidden><p id="dictationHelpText"></p><button class="soft" data-action="focus-note">Place cursor in note</button></div>
+        <textarea class="body" id="body" aria-label="Note text" placeholder="Start writing…"></textarea>
+        <section class="check-zone" id="checkZone" hidden><div class="eyebrow">Checklist</div><div id="checks"></div><button class="icon" data-action="check">＋ Add item</button></section>
+        <div id="wordCount" class="utility"></div>
+      </article>
+      <aside class="context" aria-labelledby="contextTitle"><div class="eyebrow">From your notebook</div><h2 id="contextTitle">Related notes</h2><p class="muted">Matched by shared words and tags.</p><div id="related" class="context-list"></div><button class="soft context-foot" data-view="connections">View connections ↗</button></aside>
+    </div>
+    <section class="view" id="view" hidden></section>
+  </section>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><button class="icon dialog-close" data-action="close" aria-label="Close dialog">×</button><h2 id="dialogTitle"></h2><div id="dialogContent"></div></dialog>
+<input type="file" id="importFile" accept=".txt,.md,.markdown,.json,text/plain,application/json" multiple hidden>
+<input type="file" id="restoreFile" accept=".json,application/json" hidden>
+<nav id="tabbar" aria-label="Main"></nav>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const setInert = value => ['layout','shell','tabbar'].forEach(id => { const node = $(id); if (node) node.inert = value; });
+const STORAGE = 'still-room.notebook.v1';
+const THEME_STORAGE = 'still-room.appearance.v1';
+const palettes = {
+  Still:{accent:'#c8b28f',paper:'#1f2d27'},
+  Juniper:{accent:'#e4ce91',paper:'#1e2923'},
+  'Fired Clay':{accent:'#f0ac87',paper:'#32231d'},
+  'Blue Hour':{accent:'#98d5df',paper:'#1a2835'},
+  'Black Cherry':{accent:'#efabbc',paper:'#302029'}
+};
+let appearance = palettes.Still;
+const names = {notes:'All notes',connections:'Connections',topics:'Recurring topics',reflection:'Weekly reflection',recall:'Recall'};
+const today = () => new Date().toISOString();
+const ago = days => new Date(Date.now() - days * 86400000).toISOString();
+const uid = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
+const titleOf = note => note.title.trim() || 'Untitled note';
+const textOf = note => [note.title,note.body,...note.tags,...note.checks.map(item => item.text)].join(' ');
+const formatDate = (date,year = false) => new Date(date).toLocaleDateString(undefined,{month:'short',day:'numeric',...(year ? {year:'numeric'} : {})});
+const tagsFrom = values => [...new Set(values.map(value => value.trim().replace(/^#+/,'').toLowerCase().slice(0,40)).filter(Boolean))];
+function el(tag, cls, content) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+function button(label, cls, data) {
+  const node = el('button',cls,label);
+  Object.assign(node.dataset,data);
+  return node;
+}
+function sample(id,title,body,tags,days,checks = []) {
+  return {id,title,body,tags,checks:checks.map(([text,done]) => ({id:uid(),text,done})),created:ago(days),updated:ago(days)};
+}
+function seed() {
+  return [
+    sample('welcome','Welcome to Still Room','This is your quiet space. Nothing here asks you to do more. It simply gives you room to notice, reflect and begin again.\n\nThere are no streaks, no scores and no notifications. Write when it helps. Everything you add, including photos, stays on this device.\n\nTry a morning intention, read today’s thought, or write one honest sentence here.', ['welcome'],0)
+  ];
+}
+const active = () => state.notes.find(note => note.id === selected);
+let state = {notes:[],reflectionDay:1};
+let selected = null, view = 'notes', filter = '', dirty = false, writeLocked = false, saveError = false, insightTimer, restoreDraft = null, lastSaved;
+function warn(message) {
+  for (const id of ['warning','libraryWarning']) {
+    $(id).textContent = message;
+    $(id).hidden = !message;
+  }
+  showStatus();
+}
+function showStatus() {
+  const failed = writeLocked || saveError;
+  $('status').classList.toggle('error',failed);
+  const message = failed ? 'Local save unavailable' : dirty ? 'Saving…' : 'Saved on this device';
+  if ($('status').textContent !== message) $('status').textContent = message;
+}
+function save() {
+  dirty = true;
+  if (writeLocked) return false;
+  try {
+    if (lastSaved !== undefined && localStorage.getItem(STORAGE) !== lastSaved) {
+      writeLocked = true;
+      warn('This notebook changed in another tab. Export your current work before reopening the file.');
+      return false;
+    }
+    const json = JSON.stringify(state);
+    localStorage.setItem(STORAGE,json);
+    lastSaved = json;
+    dirty = false;
+    if (saveError) {
+      saveError = false;
+      warn('');
+    }
+    showStatus();
+    return true;
+  } catch {
+    saveError = true;
+    warn('Browser storage is unavailable or full. Export a JSON backup before closing this page.');
+    return false;
+  }
+}
+function validDate(value) {
+  if (typeof value !== 'string' || !Number.isFinite(Date.parse(value))) throw new Error('Invalid note date.');
+  return new Date(value).toISOString();
+}
+function parseBackup(raw) {
+  const data = JSON.parse(raw);
+  if (!data || data.format !== 'stillroom' || data.version !== 1 || !Array.isArray(data.notes)) {
+    throw new Error('Choose a Still Room version 1 JSON backup.');
+  }
+  const ids = new Set();
+  const notes = data.notes.map(note => {
+    if (!note || typeof note.id !== 'string' || !note.id || ids.has(note.id) ||
+        typeof note.title !== 'string' || typeof note.body !== 'string' ||
+        !Array.isArray(note.tags) || !note.tags.every(tag => typeof tag === 'string') ||
+        !Array.isArray(note.checks)) throw new Error('The backup contains an invalid note.');
+    ids.add(note.id);
+    const itemIds = new Set();
+    const checks = note.checks.map(item => {
+      if (!item || typeof item.id !== 'string' || !item.id || itemIds.has(item.id) ||
+          typeof item.text !== 'string' || typeof item.done !== 'boolean') throw new Error('The backup contains an invalid checklist.');
+      itemIds.add(item.id);
+      return {id:item.id,text:item.text,done:item.done};
+    });
+    return {id:note.id,title:note.title,body:note.body,tags:tagsFrom(note.tags),checks,created:validDate(note.created),updated:validDate(note.updated)};
+  });
+  const day = data.reflectionDay;
+  if (!Number.isInteger(day) || day < 0 || day > 6) throw new Error('The backup contains an invalid reflection day.');
+  return {notes,reflectionDay:day};
+}
+const envelope = data => ({format:'stillroom',version:1,notes:data.notes,reflectionDay:data.reflectionDay});
+function initialize() {
+  try {
+    const raw = localStorage.getItem(STORAGE);
+    lastSaved = raw;
+    if (raw === null) {
+      state.notes = seed();
+      save();
+    } else if (raw.startsWith('{"vault":')) {
+      writeLocked = true;
+    } else {
+      try {
+        state = parseBackup(JSON.stringify({format:'stillroom',version:1,...JSON.parse(raw)}));
+      } catch {
+        writeLocked = true;
+        warn('Existing browser data could not be read. Use Import & backup to download the original data or restore a valid backup.');
+      }
+    }
+  } catch {
+    state.notes = seed();
+    saveError = true;
+    warn('Browser storage is unavailable. Export a JSON backup before closing this page.');
+  }
+  selected = sorted()[0]?.id || null;
+  showStatus();
+  render();
+}
+function changed(note) {
+  if (note) note.updated = today();
+  $('noteFeedback').textContent = '';
+  save();
+  clearTimeout(insightTimer);
+  insightTimer = setTimeout(() => {
+    renderFilters();
+    renderLibrary();
+    if (view === 'notes') renderInsights();
+  },230);
+}
+const sorted = () => [...state.notes].sort((a,b) => b.updated.localeCompare(a.updated));
+const stop = new Set(('about above after again almost also always and another are around because before being between both but can could did does doing down each few first for from had has have having here how into just keep like made make many might more most much new nor not now off once one only other ought our out over own same she should since some still such take than that the their them then there these they thing things this those through time too under until upon use very want was were what when where which while who will with would wrote you your note notes tell please').split(' '));
+function words(value) {
+  return (value.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).filter(word => word.length >= 3 && !stop.has(word) && !/^\d+$/.test(word));
+}
+function fingerprint(note) {
+  return new Set(words([note.title,note.body,...note.checks.map(item => item.text)].join(' ')));
+}
+function connection(a,b,aWords = fingerprint(a),bWords = fingerprint(b)) {
+  const common = [...aWords].filter(word => bWords.has(word));
+  const sharedTags = a.tags.filter(tag => b.tags.includes(tag));
+  const overlap = common.length / Math.sqrt(Math.max(1,aWords.size * bWords.size));
+  const score = overlap + .24 * sharedTags.length;
+  if (sharedTags.length === 0 && (common.length < 2 || overlap < .12)) return null;
+  const label = common.length >= 3 && overlap >= .18 ? 'Repeated language' : sharedTags.length ? 'Shared tags' : 'Shared vocabulary';
+  const reason = label === 'Shared tags' ? sharedTags.slice(0,4).map(tag => '#' + tag).join(', ') : common.slice(0,5).join(', ');
+  return {a,b,label,reason,score};
+}
+function topics(notes) {
+  const map = new Map();
+  for (const note of notes) {
+    const terms = new Set([...note.tags.map(tag => '#' + tag),...fingerprint(note)]);
+    for (const term of terms) {
+      if (!map.has(term)) map.set(term,[]);
+      map.get(term).push(note);
+    }
+  }
+  return [...map].filter(([,items]) => items.length >= 2).sort(([a,x],[b,y]) => y.length - x.length || Number(b.startsWith('#')) - Number(a.startsWith('#')) || a.localeCompare(b));
+}
+function recall(query,notes) {
+  const search = [...new Set(words(query))];
+  if (!search.length) return [];
+  return notes.flatMap(note => {
+    const titleWords = new Set(words(note.title));
+    const tagWords = new Set(words(note.tags.join(' ')));
+    const passages = [...note.body.split(/\n+|(?<=[.!?])\s+/u),...note.checks.map(item => item.text)].filter(text => text.trim());
+    const matches = passages.map(text => {
+      const terms = new Set(words(text));
+      return {text,score:search.filter(term => terms.has(term)).length};
+    }).sort((a,b) => b.score - a.score);
+    const best = matches[0];
+    const score = (best?.score || 0) * 2 + search.filter(term => titleWords.has(term) || tagWords.has(term)).length;
+    return score ? [{note,score,excerpt:best?.score ? best.text : note.title.trim() || (best?.text ?? '')}] : [];
+  }).sort((a,b) => b.score - a.score || b.note.updated.localeCompare(a.note.updated)).slice(0,5);
+}
+function period(day,offset = 0,now = new Date()) {
+  const start = new Date(now);
+  start.setHours(0,0,0,0);
+  start.setDate(start.getDate() - (start.getDay() - day + 7) % 7 - offset * 7);
+  const end = new Date(start);
+  end.setDate(end.getDate() + 7);
+  return {start,end};
+}
+function renderLibrary() {
+  const query = $('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const notes = sorted().filter(note => (!filter || note.tags.includes(filter)) &&
+    query.every(term => textOf(note).toLowerCase().includes(term.replace(/^#(?=.)/,''))));
+  $('noteCount').textContent = notes.length + (notes.length === 1 ? ' note' : ' notes') + (filter ? ' · #' + filter : '');
+  const cards = notes.map(note => {
+    const card = button('', 'note-card' + (note.id === selected && view === 'notes' ? ' selected' : ''),{note:note.id});
+    if (note.id === selected && view === 'notes') card.setAttribute('aria-current','true');
+    const meta = el('span','card-meta');
+    meta.append(el('span','',formatDate(note.updated)),el('span','',note.tags[0] ? '#' + note.tags[0] : ''));
+    card.append(meta,el('strong','',titleOf(note)),el('span','snippet',note.body.trim() || note.checks.find(item => item.text)?.text || 'Empty note'));
+    return card;
+  });
+  $('notes').replaceChildren(...(cards.length ? cards : [el('p','empty',query.length || filter ? 'No notes match your filters.' : 'Create a note to start your notebook.')]));
+}
+function renderFilters() {
+  const counts = new Map();
+  for (const note of state.notes) for (const tag of note.tags) counts.set(tag,(counts.get(tag) || 0) + 1);
+  if (filter && !counts.has(filter)) filter = '';
+  const options = [...counts].sort(([a],[b]) => a.localeCompare(b)).map(([tag,count]) => {
+    const node = button('# ' + tag + ' · ' + count,'filter' + (tag === filter ? ' active' : ''),{filter:tag});
+    node.setAttribute('aria-pressed',String(tag === filter));
+    return node;
+  });
+  $('filters').replaceChildren(...(options.length ? options : [el('div','empty','No tags yet.')]));
+}
+function renderTags(note) {
+  $('editorTags').replaceChildren(...note.tags.map(tag => {
+    const chip = button('#' + tag + ' ×','tag',{removeTag:tag});
+    chip.setAttribute('aria-label','Remove tag ' + tag);
+    return chip;
+  }));
+}
+function renderChecks(note) {
+  $('checkZone').hidden = !note.checks.length;
+  $('checks').replaceChildren(...note.checks.map((item,index) => {
+    const row = el('div','check-row' + (item.done ? ' done' : ''));
+    const toggle = el('input');
+    toggle.type = 'checkbox';
+    toggle.checked = item.done;
+    toggle.dataset.checkToggle = item.id;
+    toggle.setAttribute('aria-label','Complete checklist item ' + (index + 1));
+    const text = el('input');
+    text.type = 'text';
+    text.value = item.text;
+    text.placeholder = 'Checklist item';
+    text.dataset.checkText = item.id;
+    text.setAttribute('aria-label','Checklist item ' + (index + 1));
+    const remove = button('×','icon',{removeCheck:item.id});
+    remove.setAttribute('aria-label','Remove checklist item ' + (index + 1));
+    row.append(toggle,text,remove);
+    return row;
+  }));
+}
+function linkNote(note) {
+  return button(titleOf(note),'soft',{note:note.id});
+}
+function renderInsights() {
+  const note = active();
+  if (!note) return;
+  const count = note.body.trim().split(/\s+/).filter(Boolean).length;
+  $('wordCount').textContent = count + (count === 1 ? ' word' : ' words');
+  const noteWords = fingerprint(note);
+  const matches = state.notes.filter(other => other !== note).map(other => connection(note,other,noteWords)).filter(Boolean)
+    .sort((a,b) => b.score - a.score).slice(0,4);
+  $('related').replaceChildren(...(matches.length ? matches.map(match => {
+    const card = button('','related',{note:match.b.id});
+    card.append(el('span','eyebrow',match.label),el('strong','',titleOf(match.b)),el('small','',match.reason));
+    return card;
+  }) : [el('p','empty','Related notes will appear when there’s enough overlap.')]));
+}
+function render() {
+  renderFilters();
+  renderLibrary();
+  document.querySelectorAll('.nav[data-view]').forEach(node => {
+    const current = node.dataset.view === view && !filter;
+    node.classList.toggle('active',current);
+    if (current) node.setAttribute('aria-current','page');
+    else node.removeAttribute('aria-current');
+  });
+  const note = active();
+  const editing = view === 'notes' && !!note;
+  if (speechSession && (!editing || speechSession.note !== note)) resetSpeech();
+  $('desk').hidden = !editing;
+  $('view').hidden = editing;
+  $('crumb').textContent = view === 'notes' ? 'Notebook' : names[view];
+  if (!editing) {
+    renderView();
+    return;
+  }
+  $('noteDate').textContent = 'Created ' + formatDate(note.created,true);
+  $('noteFeedback').textContent = '';
+  $('title').value = note.title;
+  $('body').value = note.body;
+  $('tagEntry').value = '';
+  $('addTag').hidden = true;
+  renderTags(note);
+  renderChecks(note);
+  renderInsights();
+}
+function block(title,body,notes = []) {
+  const card = el('article','block');
+  card.append(el('h3','',title));
+  if (body) card.append(el('p','muted',body));
+  if (notes.length) {
+    const links = el('div','row');
+    links.append(...notes.map(linkNote));
+    card.append(links);
+  }
+  return card;
+}
+let recallQuery = '', weekOffset = 0;
+const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function renderView() {
+  const target = $('view');
+  target.replaceChildren(el('h1','',view === 'notes' ? 'Your notebook' : names[view]));
+  const intro = text => target.append(el('p','muted',text));
+  if (view === 'notes') {
+    intro('Start with a blank note or bring in notes from a file.');
+    target.append(button('＋ New note','primary',{action:'new'}),' ',button('Import files','soft',{action:'import'}));
+  }
+  if (view === 'connections') {
+    intro('Connections are recalculated from shared words and tags. Labels describe the evidence. The app cannot determine whether two notes agree or contradict each other.');
+    const notes = sorted().map(note => ({note,terms:fingerprint(note)}));
+    const matches = [];
+    for (let i = 0; i < notes.length; i++) {
+      for (let j = i + 1; j < notes.length; j++) {
+        const match = connection(notes[i].note,notes[j].note,notes[i].terms,notes[j].terms);
+        if (match) matches.push(match);
+      }
+    }
+    if (matches.length > 50) target.append(el('p','muted','Showing the 50 strongest of ' + matches.length + ' matches.'));
+    target.append(...matches.sort((a,b) => b.score - a.score).slice(0,50).map(match => block(match.label,match.reason,[match.a,match.b])));
+    if (!matches.length) target.append(el('p','empty','No connections found yet.'));
+  }
+  if (view === 'topics') {
+    intro('Words and tags that appear in at least two different notes. Open a source to see how you used it.');
+    const grouped = topics(sorted());
+    if (grouped.length > 24) target.append(el('p','muted','Showing the 24 most frequent topics.'));
+    target.append(...grouped.slice(0,24).map(([term,notes]) => block(term,notes.length + ' notes',notes)));
+    if (!grouped.length) target.append(el('p','empty','No recurring topics found yet.'));
+  }
+  if (view === 'reflection') {
+    intro('A weekly look at notes by creation date, with repeated words and tags from that week. The reflection updates when you open this view.');
+    const row = el('div','row');
+    const day = el('select','soft');
+    day.id = 'reflectionDay';
+    day.setAttribute('aria-label','Week starts on');
+    weekdays.forEach((name,index) => {
+      const option = el('option','','Starts ' + name);
+      option.value = index;
+      option.selected = state.reflectionDay === index;
+      day.append(option);
+    });
+    const next = button('Next week ›','soft',{action:'week-next'});
+    next.disabled = weekOffset === 0;
+    row.append(day,button('‹ Previous week','soft',{action:'week-back'}),next);
+    target.append(row);
+    const {start,end} = period(state.reflectionDay,weekOffset);
+    const last = new Date(end.getTime() - 1);
+    const notes = sorted().filter(note => new Date(note.created) >= start && new Date(note.created) < end);
+    const themes = topics(notes).slice(0,5).map(([term]) => term);
+    const summary = notes.length ? (notes.length === 1 ? 'You created 1 note.' : 'You created ' + notes.length + ' notes.') +
+      (themes.length ? ' Repeated topics include ' + themes.join(', ') + '.' : ' No topics repeated across notes this week.') : 'No notes were created in this period.';
+    target.append(block(formatDate(start,true) + ' – ' + formatDate(last,true),summary,notes));
+  }
+  if (view === 'recall') {
+    intro('Ask a question or enter a few keywords. Recall ranks matching passages and links back to the original notes.');
+    const form = el('form','recall-form');
+    form.id = 'recallForm';
+    const input = el('input','field');
+    input.id = 'recallInput';
+    input.placeholder = 'What did I write about the river?';
+    input.setAttribute('aria-label','Recall question');
+    input.value = recallQuery;
+    form.append(input,button('Find passages','primary',{}));
+    const results = el('div');
+    results.id = 'recallResults';
+    results.setAttribute('aria-live','polite');
+    target.append(form,results);
+    renderRecall();
+  }
+}
+function renderRecall() {
+  const result = $('recallResults');
+  result.replaceChildren();
+  if (!recallQuery) return;
+  const hits = recall(recallQuery,sorted());
+  if (!hits.length) result.append(el('p','empty','No matching passages. Try a word you remember using.'));
+  for (const hit of hits) {
+    const card = block(titleOf(hit.note),formatDate(hit.note.updated,true));
+    const quote = el('blockquote','quote',hit.excerpt.length > 520 ? hit.excerpt.slice(0,520) + '…' : hit.excerpt);
+    card.append(quote,button('Open source note ↗','soft',{note:hit.note.id}));
+    result.append(card);
+  }
+}
+function workspace(open = true) {
+  if (!open && speechSession) resetSpeech();
+  $('layout').classList.toggle('show-workspace',open);
+  if (open) $('workspace').scrollTop = 0;
+}
+function setMenu(open) {
+  $('layout').classList.toggle('menu-open',open);
+  $('sidebar').querySelector('.nav').blur();
+  if (open) $('sidebar').querySelector('.nav').focus();
+}
+function openNote(id) {
+  if (!state.notes.some(note => note.id === id)) return;
+  if (id !== selected) resetSpeech();
+  selected = id;
+  view = 'notes';
+  workspace();
+  render();
+}
+function newNote() {
+  const date = today();
+  const note = {id:uid(),title:'',body:'',tags:filter ? [filter] : [],checks:[],created:date,updated:date};
+  state.notes.push(note);
+  $('search').value = '';
+  save();
+  openNote(note.id);
+  $('title').focus();
+}
+function openView(name) {
+  view = name;
+  filter = '';
+  setMenu(false);
+  workspace(name !== 'notes');
+  render();
+}
+function addTag() {
+  const note = active();
+  if (!note) return;
+  note.tags = tagsFrom([...note.tags,...$('tagEntry').value.split(',')]);
+  $('tagEntry').value = '';
+  $('addTag').hidden = true;
+  renderTags(note);
+  changed(note);
+}
+function addCheck() {
+  const note = active();
+  const item = {id:uid(),text:'',done:false};
+  note.checks.push(item);
+  renderChecks(note);
+  $('checks').lastElementChild.querySelector('[data-check-text]').focus();
+  changed(note);
+}
+function insertList(kind) {
+  const input = $('body');
+  const start = input.selectionStart, end = input.selectionEnd;
+  const lineStart = start === 0 ? 0 : input.value.lastIndexOf('\n',start - 1) + 1;
+  const prefix = index => kind === 'bullet' ? '• ' : (index + 1) + '. ';
+  if (start !== end) {
+    const lineEnd = input.value.indexOf('\n',Math.max(start,end - 1));
+    const bound = lineEnd === -1 ? input.value.length : lineEnd;
+    const replacement = input.value.slice(lineStart,bound).split('\n').map((line,index) => prefix(index) + line).join('\n');
+    input.setRangeText(replacement,lineStart,bound,'end');
+  } else {
+    const previous = input.value.slice(0,lineStart).trimEnd().split('\n').pop();
+    const number = Number(previous.match(/^(\d+)\. /)?.[1] || 0);
+    input.setRangeText(prefix(number),lineStart,lineStart,'preserve');
+    if (start === lineStart) input.setSelectionRange(start + prefix(number).length,start + prefix(number).length);
+  }
+  input.focus();
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function showDialog(title,...children) {
+  $('dialogTitle').textContent = title;
+  $('dialogContent').replaceChildren(...children);
+  if (!$('dialog').open) $('dialog').showModal();
+  else $('dialog').querySelector('button').focus();
+}
+function actions(...buttons) {
+  const row = el('div','row');
+  row.append(...buttons);
+  return row;
+}
+function dataDialog() {
+  const controls = actions(button('Download JSON backup','primary',{action:'backup'}),button('Import files','soft',{action:'import'}),button('Restore backup','soft',{action:'restore'}));
+  if (writeLocked) controls.append(button('Download original browser data','soft',{action:'raw-backup'}));
+  showDialog('Import & backup',
+    el('p','muted','Import .txt, .md, or Still Room JSON as new notes. Restore replaces this notebook and its reflection setting with a JSON backup.'),
+    el('p','muted','Keep your backups somewhere safe. Browser data can be cleared, and a different browser or file location may open a separate notebook.'),controls);
+}
+function luminance(hex) {
+  const [red,green,blue] = hex.slice(1).match(/../g).map(pair => {
+    const channel = parseInt(pair,16) / 255;
+    return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+  });
+  return red * .2126 + green * .7152 + blue * .0722;
+}
+function contrast(first,second) {
+  const a = luminance(first), b = luminance(second);
+  return (Math.max(a,b) + .05) / (Math.min(a,b) + .05);
+}
+const isColor = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+function mixColors(first,second,weight) {
+  const channels = color => color.slice(1).match(/../g).map(pair => parseInt(pair,16));
+  const target = channels(second);
+  return '#' + channels(first).map((value,index) =>
+    Math.round(value * (1 - weight) + target[index] * weight).toString(16).padStart(2,'0')).join('');
+}
+function validPaper(color) {
+  return isColor(color) && contrast(color,'#b3abb9') >= 4.5 && contrast(color,'#a49aaa') >= 4.5;
+}
+function applyAppearance() {
+  const {accent,paper} = appearance;
+  const root = document.documentElement.style;
+  const shade = weight => mixColors(paper,'#000000',weight);
+  const tint = mixColors(paper,accent,.11);
+  const highlight = [paper,tint].every(base => contrast(base,accent) >= 4.5)
+    ? accent : mixColors(accent,'#ffffff',.72);
+  const colors = {
+    '--bg':shade(.30), '--side':shade(.30), '--list':shade(.14), '--panel':shade(.21),
+    '--chrome':shade(.15), '--paper':paper, '--raised':mixColors(paper,'#ffffff',.04),
+    '--line':mixColors(paper,'#ffffff',.13), '--tint':tint, '--tint-line':mixColors(paper,accent,.36),
+    '--accent-fill':accent, '--accent':highlight, '--ink':contrast(accent,'#000000') >= 4.5 ? '#000000' : '#ffffff'
+  };
+  for (const [property,color] of Object.entries(colors)) root.setProperty(property,color);
+}
+function loadAppearance() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(THEME_STORAGE));
+    const oldDefault = saved?.accent === '#d9c5ff' && saved.paper === '#25222a';
+    if (!oldDefault && isColor(saved?.accent) && validPaper(saved.paper)) appearance = saved;
+  } catch {}
+  applyAppearance();
+}
+function updateAppearance(palette) {
+  const message = $('themeMessage');
+  if (!validPaper(palette.paper)) {
+    message.textContent = 'Choose a darker editor color so note text stays readable.';
+    return;
+  }
+  appearance = palette;
+  applyAppearance();
+  document.querySelectorAll('[data-palette]').forEach(node => {
+    const preset = palettes[node.dataset.palette];
+    node.setAttribute('aria-pressed',String(preset.accent === palette.accent && preset.paper === palette.paper));
+  });
+  $('accentColor').value = palette.accent;
+  $('paperColor').value = palette.paper;
+  try {
+    localStorage.setItem(THEME_STORAGE,JSON.stringify(palette));
+    message.textContent = 'Colors saved on this browser.';
+  } catch {
+    message.textContent = 'Colors applied for this session. Browser storage is unavailable.';
+  }
+}
+function appearanceDialog() {
+  const presets = actions(...Object.entries(palettes).map(([name,palette]) => {
+    const preset = button(name,'soft preset',{palette:name});
+    preset.style.setProperty('--swatch',palette.accent);
+    preset.setAttribute('aria-pressed',String(palette.accent === appearance.accent && palette.paper === appearance.paper));
+    return preset;
+  }));
+  const controls = el('div','color-form');
+  for (const [id,label,key] of [['accentColor','Accent','accent'],['paperColor','Editor background','paper']]) {
+    const wrapper = el('label','',label);
+    const input = el('input');
+    input.id = id;
+    input.type = 'color';
+    input.value = appearance[key];
+    wrapper.append(input);
+    controls.append(wrapper);
+  }
+  const message = el('p','muted theme-message','Choose a preset or pick your own colors. The editor uses dark backgrounds for readability.');
+  message.id = 'themeMessage';
+  message.setAttribute('role','status');
+  showDialog('Appearance',presets,controls,message,actions(button('Done','primary',{action:'close'})));
+}
+function report(title,description) {
+  showDialog(title,el('p','muted',description),actions(button('Done','primary',{action:'close'})));
+}
+function download(filename,content,type) {
+  const url = URL.createObjectURL(new Blob([content],{type}));
+  const link = el('a');
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),4000);
+}
+function markdown(note) {
+  const tags = note.tags.length ? 'Tags: ' + note.tags.map(tag => '#' + tag).join(', ') : '';
+  const checks = note.checks.map(item => '- [' + (item.done ? 'x' : ' ') + '] ' + item.text).join('\n');
+  return ['# ' + titleOf(note).replace(/\r?\n/g,' '),tags,note.body,checks].filter(Boolean).join('\n\n') + '\n';
+}
+function importText(filename,text) {
+  const lines = text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
+  const isMarkdown = /\.(md|markdown)$/i.test(filename);
+  const heading = isMarkdown && lines[0].match(/^#\s+(.+)$/);
+  const title = heading ? heading[1] : filename.replace(/\.[^.]+$/,'');
+  if (heading) lines.shift();
+  const tags = [], checks = [], body = [];
+  for (const line of lines) {
+    const tagLine = isMarkdown && line.match(/^Tags:\s+(#.+)$/i);
+    const task = isMarkdown && line.match(/^\s*[-*+]\s+\[([ xX])\]\s+(.*)$/);
+    if (tagLine && !body.some(value => value.trim())) tags.push(...tagLine[1].split(','));
+    else if (task) checks.push({id:uid(),done:task[1].toLowerCase() === 'x',text:task[2]});
+    else body.push(line);
+  }
+  const date = today();
+  return {id:uid(),title,body:body.join('\n').replace(/^\n+|\n+$/g,''),tags:tagsFrom(tags),checks,created:date,updated:date};
+}
+async function importFiles(files) {
+  const imported = [], errors = [];
+  for (const file of files) {
+    try {
+      const text = await file.text();
+      if (/\.json$/i.test(file.name)) {
+        imported.push(...parseBackup(text).notes.map(note => ({...note,id:uid()})));
+      } else if (/\.(txt|md|markdown)$/i.test(file.name)) {
+        imported.push(importText(file.name,text));
+      } else {
+        throw new Error('Unsupported file type.');
+      }
+    } catch (error) {
+      errors.push(file.name + ' — ' + error.message);
+    }
+  }
+  let saved = true;
+  if (imported.length) {
+    state.notes.push(...imported);
+    filter = '';
+    $('search').value = '';
+    saved = save();
+    openNote(imported[0].id);
+  }
+  const count = imported.length;
+  report('Import results',count + (count === 1 ? ' note imported.' : ' notes imported.') +
+    (saved ? '' : ' Changes are in this tab only. Download a JSON backup.') + (errors.length ? ' ' + errors.join(' ') : ''));
+}
+async function prepareRestore(file) {
+  try {
+    restoreDraft = parseBackup(await file.text());
+    showDialog('Replace this notebook?',
+      el('p','muted','This replaces your ' + state.notes.length + ' current notes with ' + restoreDraft.notes.length + ' notes from the selected backup.'),
+      actions(button('Download current backup','soft',{action:'backup'}),button('Cancel','soft',{action:'close'}),button('Replace notebook','danger',{action:'restore-confirm'})));
+  } catch (error) {
+    report('Backup could not be opened',error.message);
+  }
+}
+function restoreNotebook() {
+  if (!restoreDraft) return;
+  try {
+    const json = JSON.stringify(restoreDraft);
+    if (!window.vaultCodec?.on) localStorage.setItem(STORAGE,json);
+    resetSpeech();
+    lastSaved = json;
+    state = restoreDraft;
+    selected = sorted()[0]?.id || null;
+    restoreDraft = null;
+    writeLocked = saveError = dirty = false;
+    filter = '';
+    weekOffset = 0;
+    recallQuery = '';
+    $('search').value = '';
+    warn('');
+    openView('notes');
+    report('Notebook restored',state.notes.length + (state.notes.length === 1 ? ' note restored.' : ' notes restored.'));
+  } catch {
+    report('Restore failed','Browser storage rejected the backup. Your current notebook is still open.');
+  }
+}
+const speechOptions = {langs:['en-US'],quality:'dictation',processLocally:true};
+let speechSession = null;
+function speechStatus(message = '',label = '🎙 Dictate',setup = false,help = false) {
+  $('dictationStatus').textContent = message;
+  $('dictationStatus').hidden = !message;
+  $('dictate').textContent = label;
+  $('speechSetup').hidden = !setup;
+  $('dictationHelp').hidden = !help;
+  if (help) {
+    $('dictationHelpText').textContent = /Windows|Win32/i.test(navigator.userAgentData?.platform || navigator.platform)
+      ? 'Try opening this file in Chrome outside the preview. Or use Windows 11 Voice access under Settings → Accessibility → Speech. After its initial setup, place the cursor in the note and speak to dictate offline.'
+      : 'Try opening this file in a full browser. You can also place the cursor in the note and use your device’s dictation feature.';
+  }
+}
+function resetSpeech() {
+  const session = speechSession;
+  speechSession = null;
+  try {session?.recognizer?.abort();} catch {}
+  speechStatus();
+}
+function speechClass() {
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognition || !('processLocally' in Recognition.prototype) || typeof Recognition.available !== 'function') {
+    speechStatus('On-device dictation is unavailable in this browser.',undefined,false,true);
+    return null;
+  }
+  return Recognition;
+}
+function appendTranscript(note,text,session) {
+  const caret = $('body').selectionStart;
+  const end = $('body').selectionEnd;
+  const preserve = document.activeElement === $('body');
+  const separator = !note.body || /\s$/u.test(note.body) ? '' : (session.inserted ? ' ' : '\n\n');
+  note.body += separator + text;
+  session.inserted = true;
+  $('body').value = note.body;
+  if (preserve) $('body').setSelectionRange(caret,end);
+  changed(note);
+}
+async function dictate() {
+  if (speechSession) {
+    const recognizer = speechSession.recognizer;
+    if (!recognizer) resetSpeech();
+    else if (!speechSession.stopping) {
+      speechSession.stopping = true;
+      speechStatus('Finishing dictation…','🎙 Stopping…');
+      try {recognizer.stop();}
+      catch { resetSpeech(); speechStatus('Dictation stopped. Your transcribed text is in the note.'); }
+    }
+    return;
+  }
+  const note = active();
+  const Recognition = speechClass();
+  if (!Recognition || !note) return;
+  const session = {note,recognizer:null,inserted:false,stopping:false};
+  speechSession = session;
+  speechStatus('Checking on-device English dictation…','Cancel');
+  try {
+    const availability = await Recognition.available(speechOptions);
+    if (speechSession !== session) return;
+    if (availability !== 'available') {
+      speechSession = null;
+      if (availability === 'downloadable') speechStatus('English dictation needs a one-time language pack download.','🎙 Dictate',typeof Recognition.install === 'function');
+      else if (availability === 'downloading') speechStatus('The language pack is downloading. Try Dictate again once it finishes.');
+      else speechStatus('On-device English dictation is unavailable on this page or in this browser.',undefined,false,true);
+      return;
+    }
+    const recognizer = new Recognition();
+    session.recognizer = recognizer;
+    recognizer.processLocally = true;
+    recognizer.lang = speechOptions.langs[0];
+    recognizer.continuous = true;
+    recognizer.interimResults = false;
+    recognizer.onstart = () => {
+      if (speechSession === session && !session.stopping) speechStatus('Listening on this device. Recognized text is added to the end of the note.','■ Stop dictation');
+    };
+    recognizer.onresult = event => {
+      if (speechSession !== session || active() !== note || view !== 'notes') return;
+      const final = [];
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const result = event.results[i];
+        if (result.isFinal && result[0]?.transcript.trim()) final.push(result[0].transcript.trim());
+      }
+      if (final.length) appendTranscript(note,final.join(' '),session);
+    };
+    recognizer.onerror = event => {
+      if (speechSession !== session) return;
+      const messages = {
+        'not-allowed':'Microphone access was blocked. Check the browser’s microphone permission.',
+        'service-not-allowed':'This browser blocked on-device speech recognition for this page.',
+        'audio-capture':'The browser could not access a microphone.',
+        'no-speech':'No speech was detected. Select Dictate to try again.',
+        'language-not-supported':'On-device English dictation is unavailable here.'
+      };
+      speechStatus(messages[event.error] || 'On-device dictation stopped. Select Dictate to try again.',undefined,false,event.error !== 'no-speech');
+      speechSession = null;
+    };
+    recognizer.onend = () => {
+      if (speechSession !== session) return;
+      speechSession = null;
+      speechStatus(session.inserted ? 'Dictation finished. You can edit the text in the note.' : 'Dictation finished without any recognized text.');
+    };
+    speechStatus('Starting microphone…','■ Stop dictation');
+    recognizer.start();
+  } catch {
+    if (speechSession !== session) return;
+    resetSpeech();
+    speechStatus('The browser could not start on-device dictation here. Check microphone permissions.',undefined,false,true);
+  }
+}
+async function installSpeech() {
+  const Recognition = speechClass();
+  const note = active();
+  if (!Recognition || typeof Recognition.install !== 'function') return;
+  const request = {note,recognizer:null};
+  speechSession = request;
+  speechStatus('Downloading the English speech pack…','Cancel');
+  try {
+    const installed = await Recognition.install(speechOptions);
+    if (speechSession !== request) return;
+    speechSession = null;
+    speechStatus(installed ? 'English speech pack ready. Select Dictate to start.' : 'Download failed. Connect to the internet and try again.','🎙 Dictate',!installed);
+  } catch {
+    if (speechSession !== request) return;
+    speechSession = null;
+    speechStatus('The browser could not download the speech pack.','🎙 Dictate',true);
+  }
+}
+const commands = {
+  menu: () => setMenu(true),
+  library: () => {workspace(false); $('search').focus();},
+  new: newNote,
+  data: dataDialog,
+  appearance: appearanceDialog,
+  close: () => $('dialog').close(),
+  import: () => $('importFile').click(),
+  restore: () => $('restoreFile').click(),
+  'restore-confirm': restoreNotebook,
+  'edit-note': () => {
+    const body = $('body');
+    const field = body.value ? body : $('title');
+    field.focus();
+    field.setSelectionRange(field.value.length,field.value.length);
+  },
+  'save-note': () => {
+    if (!active()) return;
+    $('noteFeedback').textContent = save() ? 'Note saved' : '';
+    renderFilters();
+    renderLibrary();
+    renderInsights();
+  },
+  dictate,
+  'focus-note': () => {
+    const body = $('body');
+    body.focus();
+    body.setSelectionRange(body.value.length,body.value.length);
+  },
+  'speech-setup': installSpeech,
+  backup: () => download('still-room-' + today().slice(0,10) + '.json',JSON.stringify(envelope(state),null,2),'application/json'),
+  'raw-backup': () => {
+    try {
+      const raw = localStorage.getItem(STORAGE);
+      if (raw !== null) download('still-room-original-data.json',raw,'application/json');
+    } catch { report('Data unavailable','The browser would not allow access to local storage.'); }
+  },
+  'note-options': () => showDialog('Note options',el('p','muted',titleOf(active())),
+    actions(button('Export Markdown','soft',{action:'markdown'}))),
+  markdown: () => {
+    const note = active();
+    const filename = titleOf(note).replace(/[^\p{L}\p{N}-]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,65) || 'note';
+    download(filename + '.md',markdown(note),'text/markdown;charset=utf-8');
+  },
+  'delete-prompt': () => showDialog('Delete this note?',el('p','muted',titleOf(active())),
+    actions(button('Cancel','soft',{action:'close'}),button('Delete permanently','danger',{action:'delete-confirm'}))),
+  'delete-confirm': () => {
+    resetSpeech();
+    const previous = state.notes;
+    state.notes = state.notes.filter(note => note.id !== selected);
+    if (!save()) {
+      state.notes = previous;
+      report('Note could not be deleted','Browser storage could not save the change. The note is still in your notebook.');
+      return;
+    }
+    selected = sorted()[0]?.id || null;
+    $('dialog').close();
+    render();
+  },
+  'add-tag': addTag,
+  check: addCheck,
+  bullet: () => insertList('bullet'),
+  number: () => insertList('number'),
+  'week-back': () => {weekOffset++; renderView();},
+  'week-next': () => {weekOffset = Math.max(0,weekOffset - 1); renderView();}
+};
+document.addEventListener('click',event => {
+  const control = event.target.closest('button');
+  if (!control) return;
+  if (control.id === 'scrim') {
+    setMenu(false);
+    document.querySelector('.mobile-menu').focus();
+    return;
+  }
+  const {action,note,view:next,filter:tag,removeTag,removeCheck,palette} = control.dataset;
+  if (action) commands[action]?.();
+  else if (palette) updateAppearance(palettes[palette]);
+  else if (note) openNote(note);
+  else if (next) openView(next);
+  else if (tag) {
+    filter = filter === tag ? '' : tag;
+    view = 'notes';
+    if (filter && !active()?.tags.includes(filter)) selected = sorted().find(item => item.tags.includes(filter))?.id || null;
+    setMenu(false);
+    workspace(false);
+    render();
+  } else if (removeTag !== undefined) {
+    const item = active();
+    item.tags = item.tags.filter(value => value !== removeTag);
+    renderTags(item);
+    changed(item);
+  } else if (removeCheck !== undefined) {
+    const item = active();
+    item.checks = item.checks.filter(row => row.id !== removeCheck);
+    renderChecks(item);
+    changed(item);
+  }
+});
+document.addEventListener('input',event => {
+  const input = event.target;
+  const note = active();
+  if (input.id === 'search') renderLibrary();
+  if (input.id === 'tagEntry') $('addTag').hidden = !input.value.trim();
+  if (!note) return;
+  if (input.id === 'title' || input.id === 'body') {
+    note[input.id] = input.value;
+    changed(note);
+  }
+  if (input.dataset.checkText) {
+    const item = note.checks.find(item => item.id === input.dataset.checkText);
+    if (item) {item.text = input.value; changed(note);}
+  }
+});
+document.addEventListener('change',event => {
+  const input = event.target;
+  if (input.id === 'accentColor') updateAppearance({...appearance,accent:input.value});
+  if (input.id === 'paperColor') {
+    updateAppearance({...appearance,paper:input.value});
+    input.value = appearance.paper;
+  }
+  if (input.dataset.checkToggle) {
+    const note = active();
+    const item = note?.checks.find(item => item.id === input.dataset.checkToggle);
+    if (item) {
+      item.done = input.checked;
+      input.closest('.check-row').classList.toggle('done',item.done);
+      changed(note);
+    }
+  }
+  if (input.id === 'reflectionDay') {
+    state.reflectionDay = Number(input.value);
+    save();
+    renderView();
+    $('reflectionDay').focus();
+  }
+  if (input.id === 'importFile' || input.id === 'restoreFile') {
+    const files = [...input.files];
+    input.value = '';
+    if (!files.length) return;
+    if (input.id === 'importFile') importFiles(files);
+    else prepareRestore(files[0]);
+  }
+});
+document.addEventListener('submit',event => {
+  if (event.target.id !== 'recallForm') return;
+  event.preventDefault();
+  recallQuery = $('recallInput').value.trim();
+  renderRecall();
+});
+document.addEventListener('keydown',event => {
+  if (event.isComposing) return;
+  if (event.key === 'Escape' && $('layout').classList.contains('menu-open') && !$('dialog').open) {
+    setMenu(false);
+    document.querySelector('.mobile-menu').focus();
+  }
+  if (event.key === 'Enter' && event.target.id === 'tagEntry') {
+    event.preventDefault();
+    addTag();
+  }
+  if (event.key === 'Enter' && event.target.dataset.checkText) {
+    event.preventDefault();
+    addCheck();
+  }
+  if (event.key === 'Enter' && event.target.id === 'title' && !event.shiftKey) {
+    event.preventDefault();
+    $('body').focus();
+  }
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+    event.preventDefault();
+    save();
+  }
+});
+$('dialog').addEventListener('close',() => { restoreDraft = null; });
+window.addEventListener('pagehide',() => { if (speechSession) resetSpeech(); });
+window.addEventListener('beforeunload',event => {
+  if (dirty) {event.preventDefault(); event.returnValue = '';}
+});
+loadAppearance();
+initialize();
+</script>
+<script>
+(() => {
+'use strict';
+const VAULT = 'still-room.vault.v1', LOCK = 'still-room.lock.v1', FAIL = 'still-room.lock.fails.v1';
+const hasCrypto = !!(globalThis.crypto && crypto.subtle);
+/*CRYPTO_START*/
+const te = new TextEncoder(), td = new TextDecoder();
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function deriveKey(password, salt, iterations) {
+  const material = await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations, hash: 'SHA-256'}, material, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+}
+async function encrypt(text, password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iterations = 310000;
+  const data = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await deriveKey(password, salt, iterations), te.encode(text)));
+  return JSON.stringify({format: 'stillroom-encrypted', version: 1, kdf: 'PBKDF2-SHA256', iterations, salt: b64(salt), iv: b64(iv), data: b64(data)});
+}
+async function decrypt(obj, password) {
+  if (!Number.isInteger(obj.iterations) || obj.iterations < 100000 || obj.iterations > 2000000) throw new Error('bad');
+  const key = await deriveKey(password, unb64(obj.salt), obj.iterations);
+  return td.decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(obj.iv)}, key, unb64(obj.data)));
+}
+async function hashPin(pin, salt, iterations) {
+  const material = await crypto.subtle.importKey('raw', te.encode(pin), 'PBKDF2', false, ['deriveBits']);
+  return b64(new Uint8Array(await crypto.subtle.deriveBits({name: 'PBKDF2', salt, iterations, hash: 'SHA-256'}, material, 256)));
+}
+const iv12 = () => crypto.getRandomValues(new Uint8Array(12));
+async function sealText(text, key, aad) {
+  const iv = iv12();
+  const data = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv, additionalData: te.encode(aad)}, key, te.encode(text)));
+  return {vault: 1, iv: b64(iv), data: b64(data)};
+}
+const openText = async (env, key, aad) => td.decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(env.iv), additionalData: te.encode(aad)}, key, unb64(env.data)));
+async function sealBuf(buf, key, aad) {
+  const iv = iv12();
+  return {iv, data: await crypto.subtle.encrypt({name: 'AES-GCM', iv, additionalData: te.encode(aad)}, key, buf)};
+}
+const openBuf = (box, key, aad) => crypto.subtle.decrypt({name: 'AES-GCM', iv: box.iv, additionalData: te.encode(aad)}, key, box.data);
+/*CRYPTO_END*/
+window.stillroomCrypto = {te, td, b64, unb64, deriveKey, encrypt, decrypt, hashPin, hasCrypto};
+
+const vault = {on: false, key: null, last: null};
+/*CODEC_START*/
+async function encodePhoto(p, key) {
+  const id = String(p.id);
+  const meta = {noteId: p.noteId, title: p.title, desc: p.desc, tags: p.tags, created: p.created};
+  return {id, v: 1,
+    meta: await sealBuf(te.encode(JSON.stringify(meta)), key, id + ':meta'),
+    blob: await sealBuf(await p.blob.arrayBuffer(), key, id + ':blob'),
+    thumb: await sealBuf(await p.thumb.arrayBuffer(), key, id + ':thumb')};
+}
+async function decodePhoto(r, key) {
+  const meta = JSON.parse(td.decode(await openBuf(r.meta, key, r.id + ':meta')));
+  return {id: r.id, ...meta,
+    blob: new Blob([await openBuf(r.blob, key, r.id + ':blob')], {type: 'image/jpeg'}),
+    thumb: new Blob([await openBuf(r.thumb, key, r.id + ':thumb')], {type: 'image/jpeg'})};
+}
+/*CODEC_END*/
+window.vaultCodec = {
+  get on() { return vault.on; },
+  encode: p => encodePhoto(p, vault.key),
+  decode: r => decodePhoto(r, vault.key)
+};
+let ready;
+window.vaultReady = new Promise(resolve => { ready = resolve; });
+
+const getCfg = () => { try { return JSON.parse(localStorage.getItem(VAULT)); } catch { return null; } };
+const getFails = () => { try { return JSON.parse(localStorage.getItem(FAIL)) || {n: 0, until: 0}; } catch { return {n: 0, until: 0}; } };
+const setFails = value => { try { localStorage.setItem(FAIL, JSON.stringify(value)); } catch {} };
+const isEnvelope = raw => typeof raw === 'string' && raw.startsWith('{"vault":');
+const say = text => { const m = $('vaultMsg'); if (m) m.textContent = text; };
+const msgLine = () => { const m = el('p', 'muted'); m.id = 'vaultMsg'; m.setAttribute('role', 'status'); return m; };
+function field(id, label) {
+  const input = el('input', 'field');
+  input.type = 'password'; input.id = id; input.placeholder = label; input.autocomplete = 'off';
+  input.setAttribute('aria-label', label);
+  input.style.margin = '6px 0';
+  return input;
+}
+
+/* ---- saving: encrypted, same behaviour as the original save() ---- */
+const plainSave = save;
+let chain = Promise.resolve(), inflight = 0;
+save = function () {
+  if (!vault.on) return plainSave();
+  dirty = true;
+  if (writeLocked || !vault.key) return false;
+  const snapshot = JSON.stringify(state);
+  inflight++;
+  chain = chain.then(async () => {
+    if (writeLocked) return;
+    if (localStorage.getItem(STORAGE) !== vault.last) {
+      writeLocked = true;
+      warn('This notebook changed in another tab. Export your current work before reopening the file.');
+      return;
+    }
+    const json = JSON.stringify(await sealText(snapshot, vault.key, 'notes'));
+    localStorage.setItem(STORAGE, json);
+    vault.last = json;
+    if (saveError) { saveError = false; warn(''); }
+  }).catch(() => {
+    saveError = true;
+    warn('Browser storage is unavailable or full. Export a JSON backup before closing this page.');
+  }).finally(() => {
+    inflight--;
+    if (!inflight) { if (!writeLocked && !saveError) dirty = false; showStatus(); }
+  });
+  return true;
+};
+const lockNow = () => chain.then(() => location.reload());
+
+/* ---- unlock screen ---- */
+async function unlock(password) {
+  const cfg = getCfg(), raw = localStorage.getItem(STORAGE);
+  const key = await deriveKey(password, unb64(cfg.salt), cfg.iterations);
+  const data = JSON.parse(await openText(JSON.parse(raw), key, 'notes'));
+  const parsed = parseBackup(JSON.stringify({format: 'stillroom', version: 1, ...data}));
+  vault.key = key; vault.last = raw;
+  state = parsed;
+  selected = sorted()[0]?.id || null;
+  writeLocked = saveError = dirty = false;
+  warn('');
+  render();
+}
+function vaultScreen() {
+  document.documentElement.classList.add('locked');
+  setInert(true);
+  const overlay = el('div');
+  overlay.id = 'vaultScreen';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Still Room is locked');
+  const form = el('form'), pw = field('vaultUnlockPw', 'Password'), msg = el('p', 'muted');
+  msg.setAttribute('role', 'status');
+  form.append(el('h2', '', 'Still Room is locked'), el('p', 'muted', 'Your notes and photos are encrypted.'), pw, button('Unlock', 'primary', {}), msg);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const fails = getFails();
+    if (Date.now() < fails.until) { msg.textContent = 'Too many attempts. Try again in ' + Math.ceil((fails.until - Date.now()) / 1000) + ' seconds.'; return; }
+    if (!hasCrypto) { msg.textContent = 'This browser cannot decrypt here. Open the app from its https address.'; return; }
+    msg.textContent = 'Unlocking…';
+    try {
+      await unlock(pw.value);
+      setFails({n: 0, until: 0});
+      overlay.remove();
+      setInert(false);
+      document.documentElement.classList.remove('locked');
+      ready();
+    } catch {
+      const n = fails.n + 1;
+      setFails({n, until: n >= 5 ? Date.now() + Math.min(900, 30 * 2 ** (n - 5)) * 1000 : 0});
+      pw.value = '';
+      msg.textContent = 'Wrong password, or the data is damaged.';
+    }
+  });
+  overlay.append(form);
+  document.body.append(overlay);
+  pw.focus();
+}
+
+/* ---- turn encryption on / off / change password ---- */
+const photosApi = () => window.stillroomPhotos;
+async function setup(password) {
+  await chain;
+  await photosApi()?.ready;
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iterations = 600000;
+  const key = await deriveKey(password, salt, iterations);
+  const json = JSON.stringify(await sealText(JSON.stringify(state), key, 'notes'));
+  localStorage.setItem(STORAGE, json);
+  localStorage.setItem(VAULT, JSON.stringify({salt: b64(salt), iterations}));
+  vault.key = key; vault.last = json; vault.on = true;
+  writeLocked = saveError = dirty = false;
+  await photosApi()?.reencrypt();
+  try { localStorage.removeItem(LOCK); localStorage.removeItem(FAIL); } catch {}
+}
+async function verify(password) {
+  await chain;
+  const cfg = getCfg();
+  const key = await deriveKey(password, unb64(cfg.salt), cfg.iterations);
+  await openText(JSON.parse(localStorage.getItem(STORAGE)), key, 'notes');
+}
+async function teardown() {
+  await chain;
+  await photosApi()?.ready;
+  vault.on = false;
+  await photosApi()?.reencrypt();
+  const json = JSON.stringify(state);
+  localStorage.setItem(STORAGE, json);
+  lastSaved = json;
+  localStorage.removeItem(VAULT);
+  vault.key = null; vault.last = null;
+  writeLocked = saveError = dirty = false;
+}
+const unavailable = () => report('Not available here', 'This browser does not allow encryption on this page. Open the app from its https address.');
+commands['vault-settings'] = () => {
+  if (!hasCrypto) return unavailable();
+  if (!vault.on) {
+    showDialog('Encrypt storage',
+      el('p', 'muted', 'Notes and photos are stored on this device in encrypted form and need your password to open. The app asks for it each time it starts and after 5 minutes in the background.'),
+      el('p', 'muted', 'If you forget the password, nobody can recover your data. Download an encrypted backup first, and keep the password somewhere safe.'),
+      field('vaultPw', 'Password (10+ characters)'), field('vaultPw2', 'Repeat password'), msgLine(),
+      actions(button('Encrypt storage', 'primary', {action: 'vault-enable'}), button('Cancel', 'soft', {action: 'close'})));
+  } else {
+    showDialog('Storage is encrypted',
+      el('p', 'muted', 'Normal JSON backups and Markdown exports are not encrypted. Use Encrypted backup for files you keep elsewhere.'),
+      field('vaultCur', 'Current password'), field('vaultNew', 'New password (only to change it)'), field('vaultNew2', 'Repeat new password'), msgLine(),
+      actions(button('Lock now', 'soft', {action: 'vault-lock'}), button('Change password', 'soft', {action: 'vault-change'}),
+        button('Turn off encryption', 'danger', {action: 'vault-disable'}), button('Close', 'soft', {action: 'close'})));
+  }
+};
+commands['vault-lock'] = lockNow;
+commands['vault-enable'] = async () => {
+  const a = $('vaultPw').value, b = $('vaultPw2').value;
+  if (a.length < 10) return say('Use at least 10 characters.');
+  if (a !== b) return say('The passwords do not match.');
+  say('Encrypting your notes and photos. Keep this page open…');
+  try { await setup(a); report('Storage is encrypted', 'Your notes and photos are now encrypted on this device. Remember the password: it cannot be recovered.'); }
+  catch { say('Encryption did not finish. Download a backup, then try again.'); }
+};
+commands['vault-change'] = async () => {
+  const a = $('vaultNew').value;
+  if (a.length < 10) return say('The new password needs at least 10 characters.');
+  if (a !== $('vaultNew2').value) return say('The new passwords do not match.');
+  try { await verify($('vaultCur').value); } catch { return say('The current password is wrong.'); }
+  say('Re-encrypting your notes and photos. Keep this page open…');
+  try { await setup(a); report('Password changed', 'Your notes and photos are encrypted with the new password.'); }
+  catch { say('The change did not finish. Restore from a backup if the app will not open.'); }
+};
+commands['vault-disable'] = async () => {
+  try { await verify($('vaultCur').value); } catch { return say('The current password is wrong.'); }
+  say('Decrypting…');
+  try { await teardown(); report('Encryption is off', 'Notes and photos are stored without encryption again.'); }
+  catch { say('Turning off did not finish. Try again.'); }
+};
+
+/* ---- restore keeps data encrypted ---- */
+const restoreBase = commands['restore-confirm'];
+commands['restore-confirm'] = () => {
+  restoreBase();
+  if (vault.on && restoreDraft === null) save();
+};
+const dataBase = commands.data;
+commands.data = () => {
+  dataBase();
+  $('dialogContent').append(actions(button(vault.on ? 'Encryption: on' : 'Encrypt storage (password)', 'soft', {action: 'vault-settings'})));
+};
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (!vault.on || !vault.key) return;
+  if (document.hidden) hiddenAt = Date.now();
+  else if (hiddenAt && Date.now() - hiddenAt > 300000) lockNow();
+});
+
+/* ---- start ---- */
+const cfg = getCfg();
+if (!cfg) ready();
+else if (!isEnvelope(localStorage.getItem(STORAGE))) {
+  try { localStorage.removeItem(VAULT); } catch {}
+  document.documentElement.classList.remove('locked');
+  ready();
+} else {
+  vault.on = true;
+  vaultScreen();
+}
+})();
+</script>
+<script>
+(() => {
+'use strict';
+const DB = 'still-room.photos.v1', STORE = 'photos';
+let photos = [], dbp, current = null, pq = '', pending = null, armed = false;
+const urls = new Map();
+
+/* ---- IndexedDB (everything stays on this device) ---- */
+const db = () => dbp || (dbp = new Promise((res, rej) => {
+  const r = indexedDB.open(DB, 1);
+  r.onupgradeneeded = () => r.result.createObjectStore(STORE, {keyPath: 'id'});
+  r.onsuccess = () => res(r.result);
+  r.onerror = () => rej(r.error);
+}));
+const tx = async (mode, fn) => {
+  const d = await db();
+  return new Promise((res, rej) => {
+    const t = d.transaction(STORE, mode);
+    let out;
+    const rq = fn(t.objectStore(STORE));
+    if (rq) rq.onsuccess = () => out = rq.result;
+    t.oncomplete = () => res(out);
+    t.onerror = t.onabort = () => rej(t.error);
+  });
+};
+const put = async p => {
+  const codec = window.vaultCodec;
+  const record = codec && codec.on ? await codec.encode(p) : p;
+  return tx('readwrite', s => s.put(record));
+};
+const del = id => tx('readwrite', s => s.delete(id));
+const msg = text => { $('noteFeedback').textContent = text; };
+
+/* ---- image helpers ---- */
+async function shrink(file, max, quality) {
+  let bmp;
+  try { bmp = await createImageBitmap(file, {imageOrientation: 'from-image'}); }
+  catch {
+    bmp = await new Promise((res, rej) => {
+      const img = new Image(), u = URL.createObjectURL(file);
+      img.onload = () => { URL.revokeObjectURL(u); res(img); };
+      img.onerror = rej;
+      img.src = u;
+    });
+  }
+  const w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
+  const k = Math.min(1, max / Math.max(w, h));
+  const c = document.createElement('canvas');
+  c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('encode')), 'image/jpeg', quality));
+}
+const url = (p, k) => {
+  const key = p.id + k;
+  if (!urls.has(key)) urls.set(key, URL.createObjectURL(k === 't' ? p.thumb : p.blob));
+  return urls.get(key);
+};
+const blobToData = b => new Promise((res, rej) => {
+  const r = new FileReader();
+  r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b);
+});
+function dataToBlob(u) {
+  const [head, body] = u.split(',');
+  const bin = atob(body), a = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  return new Blob([a], {type: /:(.*?);/.exec(head)[1]});
+}
+
+/* ---- adding photos ---- */
+async function addFiles(files) {
+  const note = active();
+  if (!note) return;
+  let added = 0;
+  for (const f of files) {
+    if (!f.type.startsWith('image/')) continue;
+    try {
+      const [blob, thumb] = await Promise.all([shrink(f, 1600, .82), shrink(f, 360, .7)]);
+      const p = {id: uid(), noteId: note.id, title: '', desc: '', tags: [], created: today(), blob, thumb};
+      await put(p);
+      photos.push(p);
+      added++;
+    } catch {}
+  }
+  if (added) changed(note);
+  msg(added ? added + (added === 1 ? ' photo added' : ' photos added') : 'No photos could be added. Photo storage may be unavailable in this browser.');
+  if (active() === note) renderZone();
+}
+
+/* ---- note editor: photo strip ---- */
+function buildZone() {
+  const zone = el('section', 'photo-zone');
+  zone.id = 'photoZone';
+  const row = el('div', 'row');
+  row.style.margin = '8px 0';
+  row.append(button('🖼 Gallery', 'soft', {action: 'photo-gallery'}), button('📷 Camera', 'soft', {action: 'photo-camera'}));
+  const strip = el('div', 'photo-strip');
+  strip.id = 'photoStrip';
+  zone.append(el('div', 'eyebrow', 'Photos'), row, strip);
+  $('checkZone').after(zone);
+  for (const [id, camera] of [['galleryInput', false], ['cameraInput', true]]) {
+    const input = el('input');
+    input.type = 'file'; input.accept = 'image/*'; input.hidden = true; input.id = id;
+    if (camera) input.setAttribute('capture', 'environment'); else input.multiple = true;
+    input.addEventListener('change', () => { const files = [...input.files]; input.value = ''; addFiles(files); });
+    document.body.append(input);
+  }
+}
+function thumb(p) {
+  const b = button('', 'thumb', {photo: p.id});
+  b.setAttribute('aria-label', 'Open photo ' + (p.title || ''));
+  const i = el('img');
+  i.src = url(p, 't'); i.alt = p.title || p.desc || 'Photo';
+  b.append(i);
+  return b;
+}
+function renderZone() {
+  const note = active();
+  if (!note || !$('photoStrip')) return;
+  $('photoStrip').replaceChildren(...photos.filter(p => p.noteId === note.id)
+    .sort((a, b) => a.created.localeCompare(b.created)).map(thumb));
+}
+
+/* ---- single photo dialog ---- */
+function related(p) {
+  const ws = new Set(words([p.title, p.desc, ...p.tags].join(' ')));
+  return state.notes.filter(n => n.id !== p.noteId).map(n => {
+    const nw = fingerprint(n);
+    return {n, s: [...ws].filter(w => nw.has(w)).length + 2 * p.tags.filter(t => n.tags.includes(t)).length};
+  }).filter(x => x.s >= 2).sort((a, b) => b.s - a.s).slice(0, 3).map(x => x.n);
+}
+function openPhoto(id) {
+  const p = photos.find(x => x.id === id);
+  if (!p) return;
+  current = p; armed = false;
+  const wrap = el('div', 'pview');
+  const img = el('img');
+  img.src = url(p, 'f'); img.alt = p.title || p.desc || 'Photo';
+  const t = el('input', 'field'); t.id = 'pTitle'; t.placeholder = 'Title'; t.value = p.title; t.setAttribute('aria-label', 'Photo title');
+  const d = el('textarea', 'field'); d.id = 'pDesc'; d.rows = 3; d.placeholder = 'Description'; d.value = p.desc; d.setAttribute('aria-label', 'Photo description');
+  const g = el('input', 'field'); g.id = 'pTags'; g.placeholder = 'Tags, separated by commas'; g.value = p.tags.join(', '); g.setAttribute('aria-label', 'Photo tags');
+  wrap.append(img, t, d, g);
+  const links = el('div', 'row');
+  links.style.margin = '10px 0';
+  const note = state.notes.find(n => n.id === p.noteId);
+  if (note) links.append(button('Open note: ' + titleOf(note), 'soft', {note: note.id}));
+  related(p).forEach(n => links.append(button('Related: ' + titleOf(n), 'soft', {note: n.id})));
+  showDialog('Photo', wrap, links, actions(
+    button('Save', 'primary', {action: 'photo-save'}),
+    button('Delete', 'danger', {action: 'photo-delete'}),
+    button('Close', 'soft', {action: 'close'})));
+}
+const refresh = () => { renderZone(); if (view === 'photos') renderView(); };
+async function removePhoto(p) {
+  await del(p.id);
+  photos = photos.filter(x => x.id !== p.id);
+  for (const k of [p.id + 't', p.id + 'f']) if (urls.has(k)) { URL.revokeObjectURL(urls.get(k)); urls.delete(k); }
+}
+
+/* ---- photo library view ---- */
+function fillGrid() {
+  const q = pq.toLowerCase().split(/\s+/).filter(Boolean);
+  const grid = $('photoGrid');
+  const list = photos.filter(p => {
+    const n = state.notes.find(x => x.id === p.noteId);
+    const hay = [p.title, p.desc, ...p.tags, ...p.tags.map(t => '#' + t), n ? titleOf(n) : ''].join(' ').toLowerCase();
+    return q.every(w => hay.includes(w.replace(/^#(?=.)/, '')));
+  }).sort((a, b) => b.created.localeCompare(a.created));
+  grid.replaceChildren(...list.map(p => {
+    const card = button('', 'pcard', {photo: p.id});
+    const i = el('img');
+    i.src = url(p, 't'); i.alt = p.title || p.desc || 'Photo';
+    const info = el('div');
+    const n = state.notes.find(x => x.id === p.noteId);
+    info.append(el('strong', '', p.title || (n ? titleOf(n) : 'Photo')),
+      el('small', '', p.tags.length ? p.tags.map(t => '#' + t).join(' ') : formatDate(p.created)));
+    card.append(i, info);
+    return card;
+  }));
+  if (!list.length) grid.append(el('p', 'empty', photos.length ? 'No photos match your search.' : 'No photos yet. Open a note and use Gallery or Camera.'));
+}
+function photoView() {
+  const target = $('view');
+  target.replaceChildren(el('h1', '', 'Photo library'),
+    el('p', 'muted', 'Photos attached to your notes. Search by title, description, tag or note.'));
+  const input = el('input', 'field');
+  input.type = 'search'; input.id = 'photoSearch'; input.placeholder = 'Search photos…'; input.value = pq;
+  input.setAttribute('aria-label', 'Search photos');
+  const grid = el('div', 'photo-grid');
+  grid.id = 'photoGrid';
+  target.append(input, grid);
+  fillGrid();
+}
+
+/* ---- commands and hooks into the existing app ---- */
+commands['photo-gallery'] = () => $('galleryInput').click();
+commands['photo-camera'] = () => $('cameraInput').click();
+commands['photo-save'] = async () => {
+  const p = current;
+  if (!p) return;
+  p.title = $('pTitle').value.trim();
+  p.desc = $('pDesc').value.trim();
+  p.tags = tagsFrom($('pTags').value.split(','));
+  try { await put(p); } catch { msg('Photo could not be saved.'); }
+  $('dialog').close();
+  refresh();
+};
+commands['photo-delete'] = async () => {
+  const b = $('dialog').querySelector('[data-action="photo-delete"]');
+  if (!armed) { armed = true; b.textContent = 'Tap again to delete'; return; }
+  if (current) await removePhoto(current);
+  current = null;
+  $('dialog').close();
+  refresh();
+};
+const deleteNote = commands['delete-confirm'];
+commands['delete-confirm'] = () => {
+  const id = selected;
+  deleteNote();
+  if (!state.notes.some(n => n.id === id)) photos.filter(p => p.noteId === id).forEach(removePhoto);
+};
+const buildBackup = async () => {
+  const list = await Promise.all(photos.map(async p => ({id: p.id, noteId: p.noteId, title: p.title,
+    desc: p.desc, tags: p.tags, created: p.created, image: await blobToData(p.blob)})));
+  return JSON.stringify({...envelope(state), photos: list});
+};
+window.stillroomBackup = buildBackup;
+commands.backup = async () => {
+  try { download('still-room-' + today().slice(0, 10) + '.json', await buildBackup(), 'application/json'); }
+  catch { report('Backup failed', 'The backup could not be created. Try again with fewer photos.'); }
+};
+async function replacePhotos(list) {
+  try {
+    await tx('readwrite', s => s.clear());
+    photos = []; urls.clear();
+    for (const x of list) {
+      if (!x || typeof x.image !== 'string' || !state.notes.some(n => n.id === x.noteId)) continue;
+      const blob = dataToBlob(x.image);
+      const p = {id: String(x.id), noteId: x.noteId, title: String(x.title || ''), desc: String(x.desc || ''),
+        tags: tagsFrom(Array.isArray(x.tags) ? x.tags.map(String) : []),
+        created: Number.isFinite(Date.parse(x.created)) ? new Date(x.created).toISOString() : today(),
+        blob, thumb: await shrink(blob, 360, .7)};
+      await put(p);
+      photos.push(p);
+    }
+  } catch {}
+  render();
+}
+const restorePrep = prepareRestore;
+prepareRestore = async function (file) {
+  pending = null;
+  try { const d = JSON.parse(await file.text()); if (Array.isArray(d.photos)) pending = d.photos; } catch {}
+  await restorePrep(file);
+};
+const restoreConfirm = commands['restore-confirm'];
+commands['restore-confirm'] = async () => {
+  const draft = restoreDraft, list = pending || [];
+  restoreConfirm();
+  if (draft && restoreDraft === null && state === draft) await replacePhotos(list);
+};
+const baseRender = render;
+render = function () {
+  baseRender();
+  if (!$('photoZone')) buildZone();
+  renderZone();
+};
+const baseView = renderView;
+renderView = function () { if (view === 'photos') photoView(); else baseView(); };
+names.photos = 'Photos';
+
+const nav = el('button', 'nav');
+nav.dataset.view = 'photos';
+nav.append(el('span', '', '▣'), ' Photos');
+$('navigation').append(nav);
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-photo]');
+  if (b) openPhoto(b.dataset.photo);
+});
+$('dialog').addEventListener('click', e => { if (e.target.closest('[data-note]')) $('dialog').close(); });
+document.addEventListener('input', e => {
+  if (e.target.id === 'photoSearch') { pq = e.target.value; fillGrid(); }
+});
+
+navigator.storage?.persist?.().catch(() => {});
+const photosReady = Promise.all([db(), window.vaultReady]).then(() => tx('readonly', s => s.getAll()))
+  .then(async list => {
+    const codec = window.vaultCodec;
+    photos = (await Promise.all((list || []).map(r => r.v === 1 ? codec.decode(r).catch(() => null) : r))).filter(Boolean);
+    render();
+  }).catch(() => { msg('Photo storage is unavailable in this browser.'); });
+window.stillroomPhotos = {ready: photosReady, reencrypt: async () => { for (const p of photos) await put(p); }};
+render();
+})();
+</script>
+<script>
+(() => {
+'use strict';
+const LOCK = 'still-room.lock.v1', FAIL = 'still-room.lock.fails.v1';
+const hasCrypto = window.stillroomCrypto.hasCrypto;
+const {te, b64, unb64, deriveKey, encrypt, decrypt, hashPin} = window.stillroomCrypto;
+const say = text => { const m = $('secMsg'); if (m) m.textContent = text; };
+const msgLine = () => { const m = el('p', 'muted'); m.id = 'secMsg'; m.setAttribute('role', 'status'); return m; };
+function field(id, label, pin) {
+  const input = el('input', 'field');
+  input.type = 'password'; input.id = id; input.placeholder = label; input.autocomplete = 'off';
+  input.setAttribute('aria-label', label);
+  if (pin) { input.inputMode = 'numeric'; input.maxLength = 12; }
+  input.style.margin = '6px 0';
+  return input;
+}
+const unavailable = () => report('Not available here', 'This browser does not allow encryption on this page. Open the app from its https address.');
+
+/* ---- encrypted backup ---- */
+commands['enc-backup'] = () => {
+  if (!hasCrypto || !window.stillroomBackup) return unavailable();
+  showDialog('Encrypted backup',
+    el('p', 'muted', 'Your notes and photos are encrypted with a password before they are saved to a file. If you forget the password, the backup cannot be opened.'),
+    field('encPw', 'Password (8+ characters)'), field('encPw2', 'Repeat password'), msgLine(),
+    actions(button('Download', 'primary', {action: 'enc-go'}), button('Cancel', 'soft', {action: 'close'})));
+};
+commands['enc-go'] = async () => {
+  const a = $('encPw').value, b = $('encPw2').value;
+  if (a.length < 8) return say('Use at least 8 characters.');
+  if (a !== b) return say('The passwords do not match.');
+  say('Encrypting…');
+  try {
+    const out = await encrypt(await window.stillroomBackup(), a);
+    download('still-room-encrypted-' + today().slice(0, 10) + '.json', out, 'application/json');
+    $('dialog').close();
+  } catch { say('The encrypted backup could not be created.'); }
+};
+const prepareBase = prepareRestore;
+let encrypted = null;
+prepareRestore = async function (file) {
+  let obj = null;
+  try { obj = JSON.parse(await file.text()); } catch {}
+  if (obj && obj.format === 'stillroom-encrypted') {
+    if (!hasCrypto) return unavailable();
+    encrypted = obj;
+    showDialog('Encrypted backup', el('p', 'muted', 'Enter the password used when this backup was made.'),
+      field('openPw', 'Password'), msgLine(),
+      actions(button('Open backup', 'primary', {action: 'enc-open'}), button('Cancel', 'soft', {action: 'close'})));
+    return;
+  }
+  await prepareBase(file);
+};
+commands['enc-open'] = async () => {
+  say('Decrypting…');
+  let plain;
+  try { plain = await decrypt(encrypted, $('openPw').value); }
+  catch { return say('Wrong password, or the file is damaged.'); }
+  encrypted = null;
+  await prepareBase(new File([plain], 'backup.json', {type: 'application/json'}));
+};
+
+/* ---- PIN lock ---- */
+const getLock = () => { try { return JSON.parse(localStorage.getItem(LOCK)); } catch { return null; } };
+const getFails = () => { try { return JSON.parse(localStorage.getItem(FAIL)) || {n: 0, until: 0}; } catch { return {n: 0, until: 0}; } };
+const setFails = value => { try { localStorage.setItem(FAIL, JSON.stringify(value)); } catch {} };
+function lockScreen() {
+  const cfg = getLock();
+  if (!cfg || $('lockScreen')) return;
+  try { $('dialog').close(); } catch {}
+  document.documentElement.classList.add('locked');
+  setInert(true);
+  const overlay = el('div');
+  overlay.id = 'lockScreen';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Still Room is locked');
+  const form = el('form'), pin = field('lockPin', 'PIN', true), msg = el('p', 'muted');
+  msg.setAttribute('role', 'status');
+  form.append(el('h2', '', 'Still Room is locked'), pin, button('Unlock', 'primary', {}), msg);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const fails = getFails();
+    if (Date.now() < fails.until) { msg.textContent = 'Too many attempts. Try again in ' + Math.ceil((fails.until - Date.now()) / 1000) + ' seconds.'; return; }
+    let ok = false;
+    try { ok = await hashPin(pin.value, unb64(cfg.salt), cfg.iterations) === cfg.hash; } catch {}
+    if (ok) {
+      setFails({n: 0, until: 0});
+      overlay.remove();
+      setInert(false);
+      document.documentElement.classList.remove('locked');
+      return;
+    }
+    const n = fails.n + 1;
+    setFails({n, until: n >= 5 ? Date.now() + Math.min(900, 30 * 2 ** (n - 5)) * 1000 : 0});
+    pin.value = '';
+    msg.textContent = 'Wrong PIN.';
+  });
+  overlay.append(form);
+  document.body.append(overlay);
+  pin.focus();
+}
+commands['lock-now'] = lockScreen;
+commands['lock-settings'] = () => {
+  if (!hasCrypto) return unavailable();
+  if (window.vaultCodec.on) return report('Encryption is on', 'Your storage is already protected by a password. Use Encrypt storage in Import & backup to lock the app.');
+  if (!getLock()) {
+    showDialog('App lock',
+      el('p', 'muted', 'Ask for a PIN when Still Room opens and after it has been in the background for a minute. This keeps casual snoopers out. It does not encrypt the data stored in the browser, so use an encrypted backup for anything sensitive that you share or store elsewhere.'),
+      field('pin1', 'New PIN (4–12 digits)', true), field('pin2', 'Repeat PIN', true), msgLine(),
+      actions(button('Turn on lock', 'primary', {action: 'lock-set'}), button('Cancel', 'soft', {action: 'close'})));
+  } else {
+    showDialog('App lock is on',
+      el('p', 'muted', 'To turn the lock off, enter your current PIN.'),
+      field('pinCur', 'Current PIN', true), msgLine(),
+      actions(button('Lock now', 'soft', {action: 'lock-now'}), button('Turn off lock', 'danger', {action: 'lock-remove'}), button('Close', 'soft', {action: 'close'})));
+  }
+};
+commands['lock-set'] = async () => {
+  const a = $('pin1').value, b = $('pin2').value;
+  if (!/^\d{4,12}$/.test(a)) return say('Use 4 to 12 digits.');
+  if (a !== b) return say('The PINs do not match.');
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iterations = 150000;
+  try {
+    localStorage.setItem(LOCK, JSON.stringify({salt: b64(salt), iterations, hash: await hashPin(a, salt, iterations)}));
+    setFails({n: 0, until: 0});
+    report('App lock is on', 'If you forget the PIN, the only way back in is clearing this site’s data, which deletes your notes and photos. Keep a backup.');
+  } catch { say('The PIN could not be saved.'); }
+};
+commands['lock-remove'] = async () => {
+  const cfg = getLock();
+  let ok = false;
+  try { ok = !!cfg && await hashPin($('pinCur').value, unb64(cfg.salt), cfg.iterations) === cfg.hash; } catch {}
+  if (!ok) return say('Wrong PIN.');
+  try { localStorage.removeItem(LOCK); localStorage.removeItem(FAIL); } catch {}
+  report('App lock removed', 'Still Room will open without a PIN.');
+};
+
+/* ---- menu entries and auto-lock ---- */
+const baseData = commands.data;
+commands.data = () => {
+  baseData();
+  const row = actions(button('Encrypted backup', 'soft', {action: 'enc-backup'}));
+  if (!window.vaultCodec.on) row.append(button('App lock (PIN)', 'soft', {action: 'lock-settings'}));
+  $('dialogContent').append(row);
+};
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) hiddenAt = Date.now();
+  else if (hiddenAt && Date.now() - hiddenAt > 60000) lockScreen();
+});
+lockScreen();
+})();
+</script>
+<script>
+(() => {
+'use strict';
+/* ---------- content (original writing) ---------- */
+const THOUGHTS = [
+  'What are you giving your energy to that no longer deserves it?',
+  'What would you do differently if you trusted yourself a little more?',
+  'Which small habit is quietly shaping the person you are becoming?',
+  'What are you avoiding, and what is it protecting you from?',
+  'Where in your life do you need a clearer boundary?',
+  'What did you learn from the last time something did not go to plan?',
+  'Who deserves more of your attention than they are getting?',
+  'What is one thing you are carrying that you could put down today?',
+  'When did you last feel fully present, and what made it possible?',
+  'What would a calmer version of you do next?',
+  'What are you grateful for that you usually overlook?',
+  'Which of your recent choices were made out of fear rather than hope?',
+  'What does enough look like for you right now?',
+  'What conversation are you postponing?',
+  'How do you want to be remembered by the people closest to you?',
+  'What would make today feel well spent?',
+  'Where are you being harder on yourself than you would be on a friend?',
+  'What is one thing you can let be imperfect today?',
+  'What are you learning to accept?',
+  'What part of your day gives you energy, and how could you make room for more of it?',
+  'Which of your opinions has changed over the past year?',
+  'What do you need to hear today?',
+  'What is a small win from this week that you have not acknowledged?',
+  'What are you ready to begin?'
+];
+const PROMPTS = {
+  Emotions: [
+    'What emotion has been most present today, and what is it trying to tell you?',
+    'When did your mood shift today? What happened just before?',
+    'Name a feeling you tend to hide. What would it be like to let it be seen?',
+    'What helped you feel calm the last time you were stressed?',
+    'What are you feeling right now, in your body as well as your mind?'],
+  Decisions: [
+    'What decision are you facing, and what would you choose if you were not afraid?',
+    'Think of a recent decision you are proud of. What guided it?',
+    'What are you saying yes to that you would rather say no to?',
+    'Which decision have you been delaying, and what is the cost of waiting?',
+    'What would you advise a friend in your exact position?'],
+  Relationships: [
+    'Who made your day better, and have you told them?',
+    'Is there a relationship that needs more honesty, kindness or distance?',
+    'How do you show up when someone close to you is struggling?',
+    'What do you need from the people around you that you have not asked for?',
+    'Who would you like to reconnect with, and what is stopping you?'],
+  Experiences: [
+    'What moment from today do you want to remember?',
+    'What did a recent difficult experience teach you?',
+    'Describe a place or a moment where you felt entirely like yourself.',
+    'What surprised you this week?',
+    'What experience would you like more of next month?']
+};
+const WISDOM = [
+  ['Philosophy', 'The part you control', 'Stoic thinkers divided life into what is up to us, such as our judgements, choices and effort, and what is not, such as other people’s opinions and outcomes. Energy spent on the second kind is borrowed from the first.', 'What is within your control in today’s biggest worry?'],
+  ['Philosophy', 'We become what we repeat', 'Aristotle suggested that character is built from habit. Kindness, courage and honesty are not announced once; they are practised until they feel like home.', 'Which repeated action is shaping you most right now?'],
+  ['Philosophy', 'Enough', 'Epicurus taught that contentment grows less from having more than from wanting less. Good friends, simple food, rest and time often outweigh the things we chase.', 'What would be enough for you today?'],
+  ['Philosophy', 'The obstacle is the practice', 'An old Stoic idea says that what blocks your path can become the path. Difficulty is not a detour from growth; it is often where patience and judgement are trained.', 'What obstacle could you treat as practice?'],
+  ['Philosophy', 'Effortless action', 'Taoist writers describe wu wei: acting in tune with a situation rather than forcing it. Some things move when you stop pushing and start paying attention.', 'Where are you forcing something that wants to flow?'],
+  ['Philosophy', 'The examined day', 'Socrates argued that a life gains its shape through honest questioning. Looking calmly at your choices, without self-attack, is how a life becomes your own.', 'What would you ask yourself about today if you were curious, not critical?'],
+  ['Psychology', 'Name it to tame it', 'Research on emotion suggests that putting a precise word to a feeling can soften its grip. “Disappointed” or “overlooked” says more, and settles more, than “bad”.', 'What is the most exact word for how you feel?'],
+  ['Psychology', 'Not yet', 'Psychologists who study mindset find that people persist longer when they treat a skill as something that develops. “I can’t do this” becomes “I can’t do this yet”.', 'What are you not good at yet?'],
+  ['Psychology', 'The pause', 'Between what happens and how you respond there is a small space. A slow breath makes that space wider, and the wider it is, the more your response can reflect your values.', 'Where could one slow breath change your next response?'],
+  ['Psychology', 'Kindness is not softness', 'Studies of self-compassion suggest that people who treat themselves kindly after a failure tend to try again sooner. Being gentle with yourself can be what keeps you going.', 'How would you speak to a friend who made your mistake?'],
+  ['Psychology', 'Values over moods', 'Acceptance-based therapies encourage acting on what matters even when your mood disagrees. You do not have to feel ready; you can simply take one step in the right direction.', 'Which value do you want to act on today, whatever your mood?'],
+  ['Psychology', 'Make it tiny', 'Habits tend to stick when they start almost embarrassingly small and are attached to something you already do. Two minutes today beats an ambitious plan abandoned by Friday.', 'What is the smallest version of the habit you want?'],
+  ['Business', 'Say no to say yes', 'Every commitment uses time and attention you cannot spend elsewhere. Clear priorities make declining easier, because each “no” protects a more important “yes”.', 'What could you decline this week to protect what matters?'],
+  ['Business', 'Protect one deep block', 'Focused, uninterrupted work often produces more than a full day of scattered effort. Guarding even one distraction-free hour can change what you finish.', 'When could you protect an hour of focus today?'],
+  ['Business', 'Small gains add up', 'Tiny improvements look unremarkable day to day, but they build on one another. Progress usually shows in the long view, not in a single dramatic effort.', 'What small improvement could you repeat daily?'],
+  ['Business', 'And then what?', 'Good decision-makers look beyond the first result and ask what follows from it. Thinking one step further can turn a tempting shortcut into an easy no.', 'What is the second-order effect of the choice in front of you?'],
+  ['Business', 'Begin with the end in mind', 'Before starting something, picture what a good outcome would look like. It is much easier to choose the next step when you know where you are walking.', 'What does a good outcome look like for your current project?'],
+  ['Business', 'Feedback is information', 'Criticism is data about a piece of work, not a verdict on your worth. Separating the two lets you keep what is useful and leave the rest.', 'What useful signal is hiding in recent feedback?'],
+  ['Personal growth', 'Discipline as kindness', 'Discipline is not punishment. It is a favour to the person you will be tomorrow, who will be glad you prepared, rested and began.', 'What could you do today that tomorrow’s you will thank you for?'],
+  ['Personal growth', 'Confidence follows action', 'Confidence is rarely a feeling that arrives first. It grows each time you keep a small promise to yourself and notice that you did.', 'What small promise can you keep today?'],
+  ['Personal growth', 'Resilience is practised', 'Resilient people still fall. What they have practised is recovering: resting, asking for help, and finding the useful part of what happened.', 'What helps you recover after a setback?'],
+  ['Personal growth', 'Boundaries are respect', 'A clear boundary protects both you and the other person from resentment. It tells them how to be close to you, and it keeps your energy honest.', 'Which boundary would make your week easier?'],
+  ['Personal growth', 'Attention is precious', 'What you attend to becomes your experience of life. Choosing where to place your attention is one of the quiet freedoms you still have.', 'What deserves your full attention today?'],
+  ['Personal growth', 'Growth without comparison', 'Comparing yourself with others measures the wrong thing, because you do not see their whole story. The fairer question is whether you are a little wiser than you were.', 'In what way are you better than a year ago?']
+];
+const GROW = [
+  {id: 'emotional-intelligence', name: 'Emotional intelligence', intro: 'Noticing and understanding emotions, in yourself and in others.',
+    tips: ['Pause three times today and name exactly what you feel.', 'In your next conversation, let the other person finish before you reply.', 'Notice an emotion in someone else and ask a gentle question about it.']},
+  {id: 'confidence', name: 'Confidence', intro: 'Trust built by keeping promises to yourself.',
+    tips: ['Make one small promise to yourself and keep it today.', 'Do something slightly uncomfortable and notice that you cope.', 'Write down three things you handled well this week.']},
+  {id: 'discipline', name: 'Discipline', intro: 'Choosing what matters over what is easy in the moment.',
+    tips: ['Start your hardest task for just ten minutes.', 'Remove one distraction from your space today.', 'Prepare tomorrow’s first step tonight.']},
+  {id: 'resilience', name: 'Resilience', intro: 'Recovering, learning and moving on after setbacks.',
+    tips: ['Write about a past setback and what it gave you.', 'After something frustrating, walk for a few minutes before you respond.', 'Ask someone you trust for support.']},
+  {id: 'self-awareness', name: 'Self-awareness', intro: 'Seeing your patterns, triggers and values clearly.',
+    tips: ['Notice what set off your strongest reaction today.', 'Write down what you value most and one way you lived it today.', 'Ask: what story am I telling myself about this situation?']}
+];
+
+/* ---------- helpers ---------- */
+const dayOf = d => new Date(d).toLocaleDateString('en-CA');
+const todayKey = () => dayOf(Date.now());
+const doy = () => Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
+const longDate = () => new Date().toLocaleDateString(undefined, {weekday: 'long', day: 'numeric', month: 'long'});
+const h = (tag, cls, ...kids) => { const n = el(tag, cls); n.append(...kids.filter(k => k != null && k !== false)); return n; };
+const ICONS = {
+  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  reflect: '<path d="M20 4c-8 0-13 4-13 11v3"/><path d="M7 18l9-9"/><path d="M14 4c0 5-3 8-8 8"/>',
+  grow: '<path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/>',
+  journey: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  morning: '<path d="M12 3v4"/><path d="M8 6l4-3 4 3"/><path d="M5 14a7 7 0 0114 0"/><path d="M3 18h18"/>',
+  wisdom: '<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>',
+  journal: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M8 12h6M8 16h4"/>',
+  evening: '<path d="M20 14A8 8 0 1110 4a6.5 6.5 0 0010 10z"/>'
+};
+const icon = name => {
+  const s = el('span', 'ico');
+  s.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
+  return s;
+};
+const HERO = '<svg class="hero" viewBox="0 0 700 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="500" cy="72" r="48"/><path class="h1" d="M0 230V120C60 60 130 40 200 70C260 95 300 150 380 150C460 150 520 70 620 60C660 56 690 66 700 72V230Z"/><path class="h2" d="M0 230V160C60 110 140 100 230 120C320 140 360 170 450 150C540 130 600 90 700 130V230Z"/><path class="h3" d="M0 230V190C80 170 180 160 280 180C380 200 480 200 700 170V230Z"/></svg>';
+const todayNote = tag => state.notes.filter(n => n.tags.includes(tag) && dayOf(n.created) === todayKey()).sort((a, b) => b.updated.localeCompare(a.updated))[0];
+function newEntry(title, body, tags, checks = []) {
+  const t = today();
+  const note = {id: uid(), title, body, tags: tagsFrom(tags), checks, created: t, updated: t};
+  state.notes.push(note);
+  save();
+  return note;
+}
+function line(note, label) { return note?.body.match(new RegExp('^' + label + ':\\s*(.*)$', 'm'))?.[1] || ''; }
+function enterJournal(opts = {}) {
+  document.body.classList.add('journal');
+  resetSpeech();
+  $('search').value = '';
+  if (opts.note) openNote(opts.note);
+  else { openView(opts.view || 'notes'); }
+  tabs();
+}
+function writeAbout(note, focus = true) {
+  enterJournal({note: note.id});
+  if (focus) commands['focus-note']();
+}
+const textField = (label, value, rows) => {
+  const input = rows ? el('textarea', 'field') : el('input', 'field');
+  if (rows) input.rows = rows;
+  input.placeholder = label; input.value = value; input.setAttribute('aria-label', label);
+  return input;
+};
+const primary = (label, onclick) => { const b = button(label, 'primary', {}); b.onclick = onclick; return b; };
+const soft = (label, onclick) => { const b = button(label, 'soft', {}); b.onclick = onclick; return b; };
+const back = () => { const b = button('‹ Home', 'soft', {go: 'home'}); b.style.marginBottom = '10px'; return b; };
+const status = () => { const p = el('p', 'muted'); p.setAttribute('role', 'status'); return p; };
+const goalRow = (item, onChange, editable, placeholder) => {
+  const cb = el('input'); cb.type = 'checkbox'; cb.checked = item.done; cb.setAttribute('aria-label', 'Done: ' + (item.text || 'goal'));
+  const text = editable ? textField(placeholder, item.text) : h('span', '', item.text);
+  cb.addEventListener('change', onChange);
+  if (editable) text.addEventListener('change', onChange);
+  const row = h('div', 'goal-row', cb, text);
+  return {row, cb, text};
+};
+
+/* ---------- pages ---------- */
+let page = 'home', theme = 'Emotions';
+const offsets = {wisdom: 0, prompt: 0};
+
+function home() {
+  const thought = THOUGHTS[doy() % THOUGHTS.length];
+  const hero = el('div'); hero.innerHTML = HERO;
+  const card = button('', 'card thought', {});
+  card.append(el('span', 'eyebrow', 'Today’s thought'), el('h2', '', thought), el('p', 'muted', 'Take a moment to reflect.'));
+  card.onclick = () => {
+    const note = todayNote('thought') || newEntry('Today’s thought · ' + longDate(), 'Q: ' + thought + '\n\n', ['reflection', 'thought']);
+    writeAbout(note);
+  };
+  const tile = (name, label, go, journal) => {
+    const b = button('', 'tile', journal ? {journal} : {go});
+    b.append(icon(name), el('span', '', label));
+    return b;
+  };
+  return h('div', 'page',
+    el('div', 'eyebrow', 'Your moment of stillness'),
+    h('h1', '', 'Become a little better, every day.'),
+    hero.firstChild, card,
+    h('div', 'tiles', tile('morning', 'Morning intention', 'intention'), tile('wisdom', 'Daily wisdom', 'wisdom'),
+      tile('journal', 'My journal', null, 'notes'), tile('evening', 'Evening reflection', 'evening')),
+    h('div', 'home-foot', el('p', 'muted', 'A quiet space to grow. No streaks, no scores, no notifications.'),
+      h('div', 'row', soft('Privacy & backup', () => commands.data()), soft('Appearance', () => commands.appearance()))));
+}
+
+function morning() {
+  const note = todayNote('intention');
+  const placeholders = ['What matters most today?', 'What would make today good?', 'What deserves your care?'];
+  const goals = [0, 1, 2].map(i => note?.checks[i] || {id: uid(), text: '', done: false});
+  const boundary = textField('A boundary I will hold today', line(note, 'Boundary'));
+  const show = textField('How I want to show up', line(note, 'Show up as'));
+  const note1 = status();
+  const rows = goals.map((g, i) => goalRow(g, () => commit(), true, (i + 1) + '. ' + placeholders[i]));
+  function commit() {
+    const checks = rows.map((r, i) => ({id: goals[i].id, text: r.text.value.trim(), done: r.cb.checked})).filter(c => c.text);
+    const body = [boundary.value.trim() && 'Boundary: ' + boundary.value.trim(), show.value.trim() && 'Show up as: ' + show.value.trim()].filter(Boolean).join('\n');
+    let n = todayNote('intention');
+    if (!n && !checks.length && !body) return;
+    if (!n) n = newEntry('Morning intention · ' + longDate(), body, ['intention'], checks);
+    else { n.checks = checks; n.body = body; n.updated = today(); save(); }
+    note1.textContent = 'Saved on this device.';
+  }
+  boundary.addEventListener('change', commit); show.addEventListener('change', commit);
+  return h('div', 'page', back(), el('div', 'eyebrow', longDate()), h('h1', '', 'Morning intention'),
+    el('p', 'muted', 'Choose three things that truly matter today. Not everything, just what deserves you.'),
+    h('div', 'card stack', ...rows.map(r => r.row)),
+    h('div', 'card stack', el('div', 'eyebrow', 'Boundary'), boundary, el('div', 'eyebrow', 'Presence'), show),
+    h('div', 'row', primary('Save intention', commit), soft('Open in journal', () => { commit(); const n = todayNote('intention'); if (n) enterJournal({note: n.id}); })), note1);
+}
+
+function evening() {
+  const morningNote = todayNote('intention');
+  const existing = todayNote('evening');
+  const fields = {
+    'Small victory': textField('One small victory today', line(existing, 'Small victory'), 2),
+    'Learned': textField('Something I learned: a mistake, a surprise', line(existing, 'Learned'), 2),
+    'Feeling': textField('How I feel as the day ends', line(existing, 'Feeling'), 2),
+    'Tomorrow': textField('Tomorrow I will begin with', line(existing, 'Tomorrow'), 2)
+  };
+  const msg = status();
+  function commit() {
+    const body = Object.entries(fields).filter(([, f]) => f.value.trim()).map(([k, f]) => k + ': ' + f.value.trim().replace(/\n+/g, ' ')).join('\n');
+    let n = todayNote('evening');
+    if (!n && !body) return null;
+    if (!n) n = newEntry('Evening reflection · ' + longDate(), body, ['evening']);
+    else { n.body = body; n.updated = today(); save(); }
+    msg.textContent = 'Saved. Rest well.';
+    return n;
+  }
+  const review = morningNote?.checks.length ? h('div', 'card stack', el('div', 'eyebrow', 'Review your day'),
+    ...morningNote.checks.map(item => goalRow(item, e => { item.done = e.target.checked; morningNote.updated = today(); save(); }, false).row)) : null;
+  const labels = {'Small victory': 'Recognise a small victory', 'Learned': 'Learn from today', 'Feeling': 'Check in with yourself', 'Tomorrow': 'Prepare for tomorrow'};
+  return h('div', 'page', back(), el('div', 'eyebrow', longDate()), h('h1', '', 'Evening reflection'),
+    el('p', 'muted', 'Close the day gently. Notice what went well, learn from what did not and set down the rest.'),
+    review, h('div', 'card stack', ...Object.entries(fields).flatMap(([k, f]) => [el('div', 'eyebrow', labels[k]), f])),
+    h('div', 'row', primary('Save reflection', commit), soft('Open in journal', () => { const n = commit(); if (n) enterJournal({note: n.id}); })), msg);
+}
+
+function wisdom() {
+  const i = (doy() + offsets.wisdom) % WISDOM.length, [cat, title, body, q] = WISDOM[i];
+  return h('div', 'page', back(), el('div', 'eyebrow', 'Daily wisdom · ' + cat), h('h1', '', title),
+    h('div', 'card', el('p', 'read', body)), h('div', 'card', el('div', 'eyebrow', 'Reflect'), el('h2', '', q)),
+    h('div', 'row', primary('Reflect in journal', () => writeAbout(newEntry('Wisdom · ' + title, body + '\n\nQ: ' + q + '\n\nMy thoughts:\n', ['wisdom', cat]))),
+      soft('Another read', () => { offsets.wisdom++; renderShell(); })));
+}
+
+function reflect() {
+  const list = PROMPTS[theme], prompt = list[(doy() + offsets.prompt) % list.length];
+  const chips = h('div', 'row', ...Object.keys(PROMPTS).map(name => {
+    const b = button(name, 'soft chip', {}); b.setAttribute('aria-pressed', String(name === theme));
+    b.onclick = () => { theme = name; offsets.prompt = 0; renderShell(); };
+    return b;
+  }));
+  const recent = state.notes.filter(n => n.tags.includes('reflection')).sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 3);
+  return h('div', 'page', el('div', 'eyebrow', 'Daily reflection'), h('h1', '', 'Reflect'),
+    el('p', 'muted', 'Guided journaling about your emotions, decisions, relationships and experiences.'), chips,
+    h('div', 'card', el('div', 'eyebrow', theme), el('h2', '', prompt)),
+    h('div', 'row', primary('Write about this', () => writeAbout(newEntry('Reflection · ' + longDate(), 'Q: ' + prompt + '\n\n', ['reflection', theme]))),
+      soft('Another prompt', () => { offsets.prompt++; renderShell(); }), soft('Open my journal', () => enterJournal())),
+    recent.length ? h('div', 'card stack', el('div', 'eyebrow', 'Recent reflections'), ...recent.map(n => {
+      const b = button('', 'soft', {}); b.append(titleOf(n) + ' · ' + formatDate(n.updated)); b.onclick = () => enterJournal({note: n.id}); return b; })) : null);
+}
+
+function grow() {
+  return h('div', 'page', el('div', 'eyebrow', 'Personal growth'), h('h1', '', 'Grow'),
+    el('p', 'muted', 'Five qualities worth tending. Pick one practice, try it today and compare yourself only with who you were yesterday.'),
+    ...GROW.map(area => {
+      const tip = area.tips[doy() % area.tips.length];
+      const count = state.notes.filter(n => n.tags.includes(area.id)).length;
+      return h('div', 'card stack', h('h2', '', area.name), el('p', 'muted', area.intro),
+        h('div', '', el('div', 'eyebrow', 'Practice for today'), el('p', '', tip)),
+        h('div', 'row', primary('Reflect on this', () => writeAbout(newEntry('Growing · ' + area.name, 'Practice: ' + tip + '\n\nWhat I noticed:\n', ['grow', area.id]))),
+          count ? el('small', 'muted', count + (count === 1 ? ' note' : ' notes')) : null));
+    }));
+}
+
+function journey() {
+  const weekAgo = Date.now() - 7 * 864e5;
+  const recentNotes = state.notes.filter(n => new Date(n.created) >= weekAgo);
+  const count = tag => recentNotes.filter(n => n.tags.includes(tag)).length;
+  const stat = (n, label) => h('div', 'card stat', el('strong', '', String(n)), el('small', 'muted', label));
+  const wins = state.notes.filter(n => n.tags.includes('evening')).sort((a, b) => b.created.localeCompare(a.created))
+    .map(n => ({n, text: line(n, 'Small victory')})).filter(x => x.text).slice(0, 5);
+  const old = state.notes.filter(n => n.tags.includes('reflection') && Date.now() - new Date(n.created) > 7 * 864e5).sort((a, b) => a.created.localeCompare(b.created));
+  const pick = old.length ? old[doy() % old.length] : null;
+  const recent = [...state.notes].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 8);
+  const open = (label, view) => soft(label, () => enterJournal({view}));
+  return h('div', 'page', el('div', 'eyebrow', 'A look back, not a score'), h('h1', '', 'Journey'),
+    el('p', 'muted', 'See how you have been showing up. There are no streaks and nothing to keep up.'),
+    h('div', 'stats', stat(count('reflection'), 'reflections this week'), stat(count('intention'), 'morning intentions'), stat(count('evening'), 'evening reflections')),
+    h('div', 'card stack', el('div', 'eyebrow', 'Small victories'),
+      ...(wins.length ? wins.map(w => h('p', '', '✦ ' + w.text)) : [el('p', 'muted', 'Victories from your evening reflections will gather here.')])),
+    h('div', 'card stack', el('div', 'eyebrow', 'Looking back'),
+      ...(pick ? [h('h2', '', titleOf(pick)), el('small', 'muted', formatDate(pick.created, true)), el('p', 'muted', pick.body.slice(0, 220).trim() + (pick.body.length > 220 ? '…' : '')),
+        soft('Read again', () => enterJournal({note: pick.id}))] : [el('p', 'muted', 'Earlier reflections will return here as you write more.')])),
+    h('div', 'card stack', el('div', 'eyebrow', 'Explore your journal'),
+      h('div', 'row', open('All notes', 'notes'), open('Photos', 'photos'), open('Connections', 'connections'), open('Recurring topics', 'topics'), open('Weekly reflection', 'reflection'), open('Recall', 'recall'))),
+    h('div', 'card stack', el('div', 'eyebrow', 'Recent entries'),
+      ...recent.map(n => { const b = button('', 'soft', {}); b.append(formatDate(n.updated) + ' · ' + titleOf(n)); b.onclick = () => enterJournal({note: n.id}); return b; })));
+}
+
+const PAGES = {home, intention: morning, evening, wisdom, reflect, grow, journey};
+const TAB_OF = {home: 'home', intention: 'home', evening: 'home', wisdom: 'home', reflect: 'reflect', grow: 'grow', journey: 'journey'};
+function tabs() {
+  const inJournal = document.body.classList.contains('journal');
+  $('tabbar').querySelectorAll('[data-go]').forEach(b => {
+    const on = !inJournal && b.dataset.go === TAB_OF[page];
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+}
+function renderShell() {
+  const root = $('shell');
+  const keep = root.scrollTop;
+  root.replaceChildren((PAGES[page] || home)());
+  root.scrollTop = keep;
+  tabs();
+}
+function go(name) {
+  document.body.classList.remove('journal');
+  resetSpeech();
+  setMenu(false);
+  page = name;
+  renderShell();
+  $('shell').scrollTop = 0;
+}
+$('tabbar').replaceChildren(h('div', 'inner', ...[['home', 'Home'], ['reflect', 'Reflect'], ['grow', 'Grow'], ['journey', 'Journey']].map(([id, label]) => {
+  const b = button('', 'tab', {go: id});
+  b.append(icon(id), el('span', '', label));
+  return b;
+})));
+document.addEventListener('click', event => {
+  const target = event.target.closest('[data-go],[data-journal]');
+  if (!target) return;
+  if (target.dataset.go) go(target.dataset.go);
+  else enterJournal(target.dataset.journal === 'notes' ? {} : {view: target.dataset.journal});
+});
+const baseRender = render;
+render = function () {
+  baseRender();
+  if (!document.body.classList.contains('journal')) renderShell();
+};
+renderShell();
+})();
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>
